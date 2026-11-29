@@ -1,0 +1,3346 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <!-- ============================================================
+       KAIRO — Independent Engineering Studio
+       Single-file, multi-page (hash-routed) landing page
+       Tech: semantic HTML5 · modern CSS (custom properties) · vanilla JS
+       ============================================================ -->
+
+  <!-- ---------- Primary SEO meta ---------- -->
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#023E8A" />
+  <title>Kairo — Independent Engineering Studio | Product, API & Web Engineering</title>
+  <meta name="description" content="Kairo is a freelance engineering studio building fast, reliable web platforms, APIs and shipped MVPs. Senior-only talent, fixed scope, transparent delivery." />
+  <meta name="author" content="Kairo" />
+  <meta name="keywords" content="freelance developer, web development studio, API engineering, MVP development, SaaS front-end, React, Node.js" />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://kairo.studio/" />
+
+  <!-- ---------- Open Graph / social ---------- -->
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Kairo" />
+  <meta property="og:title" content="Kairo — Independent Engineering Studio" />
+  <meta property="og:description" content="Senior-only engineering for teams that need to ship. Web platforms, APIs and MVPs delivered on a predictable cadence." />
+  <meta property="og:url" content="https://kairo.studio/" />
+  <meta property="og:image" content="https://picsum.photos/seed/kairo-og/1200/630" />
+  <meta property="og:locale" content="en_US" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Kairo — Independent Engineering Studio" />
+  <meta name="twitter:description" content="Senior-only engineering for teams that need to ship." />
+  <meta name="twitter:image" content="https://picsum.photos/seed/kairo-og/1200/630" />
+
+  <!-- ---------- Favicon (inline SVG, no extra request) ---------- -->
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23023E8A'/%3E%3Cpath d='M20 16v32M20 32l20-16M20 32l20 16' stroke='%2338bdf8' stroke-width='7' stroke-linecap='round' stroke-linejoin='round' fill='none'/%3E%3C/svg%3E" />
+
+  <!-- ---------- Fonts: Plus Jakarta Sans (display) · Inter (text) · JetBrains Mono (labels) ---------- -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet" />
+
+  <!-- ---------- Icons: Lucide (UMD) ---------- -->
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js" defer></script>
+
+  <!-- ---------- Progressive enhancement: usable without JavaScript ----------
+       Without JS the hash-routed views are all rendered as one long page and
+       the preloader is hidden, so the content is always reachable. -->
+  <noscript>
+    <style>
+      .preloader { display: none !important; }
+      .view { display: block !important; }
+      .view.is-active { animation: none !important; }
+      [data-reveal] { opacity: 1 !important; transform: none !important; }
+      .nav__toggle, .mobile-menu, .rail, .sticky-bar { display: none !important; }
+      body { padding-bottom: 0 !important; }
+      .faq__a { max-height: none !important; visibility: visible !important; }
+    </style>
+  </noscript>
+
+  <!-- ---------- Structured data (SEO rich results) ---------- -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "ProfessionalService",
+    "@id": "https://kairo.studio/#organization",
+    "name": "Kairo",
+    "alternateName": "Kairo Tech",
+    "description": "Independent engineering studio building web platforms, APIs and MVPs with senior-only talent.",
+    "url": "https://kairo.studio/",
+    "logo": "https://kairo.studio/logo.png",
+    "email": "hello@kairo.studio",
+    "telephone": "+1-415-555-0182",
+    "priceRange": "$$$",
+    "areaServed": "Worldwide",
+    "address": {
+      "@type": "PostalAddress",
+      "addressLocality": "Lisbon",
+      "addressCountry": "PT"
+    },
+    "sameAs": ["https://github.com/", "https://www.linkedin.com/"],
+    "aggregateRating": {
+      "@type": "AggregateRating",
+      "ratingValue": "4.9",
+      "reviewCount": "61"
+    }
+  }
+  </script>
+
+  <style>
+    /* ==================================================================
+       1. DESIGN TOKENS (CSS custom properties)
+       Single source of truth for colour, type, spacing, motion.
+       ================================================================== */
+    :root {
+      /* --- Brand palette --- */
+      --ocean-700: #005f92;
+      --ocean:     #0077B6;   /* primary */
+      --ocean-400: #00a8e1;
+      --ocean-300: #38bdf8;
+      --navy:      #023E8A;   /* deep accent */
+      --navy-900:  #011B3F;
+      --navy-800:  #012659;
+      --white:     #ffffff;
+      --black:     #02070f;
+
+      /* --- Neutral ramp --- */
+      --gray-050: #f6f9fc;
+      --gray-100: #eaf0f7;
+
+      /* --- Semantic surface tokens (dark = default) --- */
+      --bg:          #050a14;
+      --bg-2:        #08111f;
+      --bg-3:        #0b1526;
+      --surface:     rgba(255, 255, 255, 0.045);
+      --surface-2:   rgba(255, 255, 255, 0.075);
+      --text:        #eaf2fb;
+      --text-2:      #bccbe0;
+      --muted:       #8b9cb5;
+      --line:        rgba(255, 255, 255, 0.10);
+      --line-strong: rgba(255, 255, 255, 0.20);
+
+      /* --- Effects --- */
+      --shadow-sm: 0 6px 18px -10px rgba(0, 0, 0, .7);
+      --shadow:    0 26px 60px -24px rgba(0, 0, 0, .75);
+      --shadow-lg: 0 40px 90px -30px rgba(0, 0, 0, .8);
+      --ring:      0 0 0 3px rgba(0, 168, 225, .45);
+      --glow:      0 0 60px -12px rgba(0, 119, 182, .55);
+
+      /* --- Radii --- */
+      --r-sm: 10px;
+      --r:    16px;
+      --r-lg: 24px;
+      --r-xl: 32px;
+      --r-pill: 999px;
+
+      /* --- Layout --- */
+      --maxw: 1180px;
+      --gutter: clamp(18px, 4vw, 40px);
+      --nav-h: 72px;
+      --bar-h: 68px;
+      --section-y: clamp(52px, 6vw, 84px);   /* compact, consistent rhythm */
+      --block-y: clamp(26px, 3.2vw, 44px);   /* gap between blocks */
+
+      /* --- Typography --- */
+      --font-display: "Plus Jakarta Sans", "Inter", system-ui, -apple-system, sans-serif;
+      --font-body: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+      --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+      /* --- Link colours (theme-aware) --- */
+      --link: var(--ocean-300);
+      --link-hover: var(--ocean-300);
+
+      /* --- Motion --- */
+      --ease: cubic-bezier(.22, .8, .3, 1);
+      --ease-out: cubic-bezier(.16, 1, .3, 1);
+      --t-fast: .18s;
+      --t: .32s;
+      --t-slow: .6s;
+    }
+
+    /* Light theme override — applied by the router per "page" */
+    body[data-theme="light"] {
+      --bg:          #ffffff;
+      --bg-2:        #f4f8fc;
+      --bg-3:        #eaf2fa;
+      --surface:     #ffffff;
+      --surface-2:   #eef4fa;
+      --text:        #06213d;
+      --text-2:      #28405c;
+      --muted:       #5b708c;
+      --line:        rgba(2, 62, 138, .12);
+      --line-strong: rgba(2, 62, 138, .24);
+      --shadow-sm: 0 6px 16px -10px rgba(2, 62, 138, .35);
+      --shadow:    0 24px 50px -24px rgba(2, 62, 138, .32);
+      --shadow-lg: 0 40px 80px -32px rgba(2, 62, 138, .35);
+      --glow:      0 0 50px -14px rgba(0, 119, 182, .35);
+      --link:      var(--ocean-700);
+      --link-hover: var(--ocean);
+    }
+
+    /* ==================================================================
+       2. RESET & BASE
+       ================================================================== */
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html {
+      scroll-behavior: smooth;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--font-body);
+      font-size: 16px;
+      line-height: 1.65;
+      letter-spacing: -0.005em;
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+      overflow-x: hidden;
+      transition: background-color var(--t-slow) var(--ease), color var(--t-slow) var(--ease);
+      /* Space for the sticky bottom bar so nothing is ever covered */
+      padding-bottom: calc(var(--bar-h) + 18px);
+    }
+
+    body.is-locked { overflow: hidden; }
+
+    img, svg, video { max-width: 100%; display: block; }
+    img { height: auto; }
+
+    h1, h2, h3, h4 {
+      font-family: var(--font-display);
+      line-height: 1.14;
+      letter-spacing: -0.025em;
+      margin: 0 0 .5em;
+      font-weight: 800;
+      text-wrap: balance;
+    }
+    h1 { font-size: clamp(2.3rem, 6.2vw, 4.15rem); }
+    h2 { font-size: clamp(1.85rem, 4vw, 2.85rem); }
+    h3 { font-size: clamp(1.15rem, 2.2vw, 1.45rem); font-weight: 700; }
+    h4 { font-size: 1.05rem; font-weight: 700; letter-spacing: -0.01em; }
+    p  { margin: 0 0 1.1em; color: var(--text-2); text-wrap: pretty; }
+    p:last-child { margin-bottom: 0; }
+
+    /* Link colour is driven by a variable rather than an element selector so
+       that component classes (.btn, .rail__cta …) can always win on
+       specificity — otherwise "body[data-theme=light] a" would repaint
+       button labels with body-text colour and break contrast. */
+    a { color: var(--link); text-decoration: none; transition: color var(--t-fast) var(--ease); }
+    a:hover { color: var(--link-hover); }
+
+    ul, ol { margin: 0 0 1.1em; padding-left: 1.15em; color: var(--text-2); }
+    li { margin-bottom: .4em; }
+
+    button, input, select, textarea { font: inherit; color: inherit; }
+    button { cursor: pointer; background: none; border: 0; }
+
+    strong { color: var(--text); font-weight: 700; }
+    body[data-theme="light"] strong { color: var(--text); }
+
+    code, kbd, .mono { font-family: var(--font-mono); font-size: .86em; }
+
+    /* ---------- Accessibility helpers ---------- */
+    .sr-only {
+      position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+      overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--ocean-300);
+      outline-offset: 3px;
+      border-radius: 6px;
+    }
+
+    .skip-link {
+      position: fixed; top: 10px; left: 10px; z-index: 9999;
+      transform: translateY(-160%);
+      background: var(--ocean); color: #fff; padding: 10px 16px;
+      border-radius: var(--r-sm); font-weight: 600; font-size: .9rem;
+      box-shadow: var(--shadow);
+      transition: transform var(--t) var(--ease);
+    }
+    .skip-link:focus { transform: translateY(0); color: #fff; }
+
+    /* ==================================================================
+       3. LAYOUT PRIMITIVES
+       ================================================================== */
+    .container {
+      width: 100%;
+      max-width: var(--maxw);
+      margin-inline: auto;
+      padding-inline: var(--gutter);
+    }
+
+    /* Anchored targets must clear the fixed header when jumped to */
+    [id] { scroll-margin-top: calc(var(--nav-h) + 14px); }
+
+    .section { padding-block: var(--section-y); position: relative; }
+    .section--tight { padding-block: calc(var(--section-y) * .72); }
+    .section--alt { background: var(--bg-2); }
+    .section--mesh::before {
+      content: ""; position: absolute; inset: 0; pointer-events: none;
+      background:
+        radial-gradient(700px 340px at 12% 0%, rgba(0, 119, 182, .13), transparent 65%),
+        radial-gradient(620px 320px at 88% 100%, rgba(2, 62, 138, .18), transparent 70%);
+    }
+    .section > .container { position: relative; z-index: 1; }
+
+    /* Section heading block */
+    .section-head { max-width: 720px; margin-bottom: var(--block-y); }
+    .section-head--center { margin-inline: auto; text-align: center; }
+    .section-head p { font-size: 1.03rem; }
+
+    .eyebrow {
+      display: inline-flex; align-items: center; gap: 8px;
+      font-family: var(--font-mono); font-size: .74rem; font-weight: 500;
+      letter-spacing: .16em; text-transform: uppercase;
+      color: var(--ocean-300);
+      background: rgba(0, 119, 182, .12);
+      border: 1px solid rgba(0, 168, 225, .28);
+      padding: 6px 13px; border-radius: var(--r-pill);
+      margin-bottom: 16px;
+    }
+    body[data-theme="light"] .eyebrow {
+      color: var(--ocean-700);
+      background: rgba(0, 119, 182, .08);
+      border-color: rgba(0, 119, 182, .2);
+    }
+    .eyebrow::before {
+      content: ""; width: 6px; height: 6px; border-radius: 50%;
+      background: var(--ocean-400); box-shadow: 0 0 10px var(--ocean-400);
+    }
+
+    .lead { font-size: 1.06rem; color: var(--text-2); max-width: 62ch; }
+    .muted { color: var(--muted); }
+    .center { text-align: center; }
+
+    .grid { display: grid; gap: clamp(16px, 2vw, 26px); }
+    .grid-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .grid-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .grid-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    /* Contact page: form + sidebar split */
+    .grid--split { grid-template-columns: 1.5fr 1fr; gap: clamp(24px, 3vw, 40px); }
+
+    /* ==================================================================
+       4. BUTTONS & MICRO-INTERACTIONS
+       ================================================================== */
+    .btn {
+      --btn-bg: var(--ocean);
+      position: relative;
+      display: inline-flex; align-items: center; justify-content: center; gap: 9px;
+      padding: 13px 24px;
+      border-radius: var(--r-pill);
+      background: var(--btn-bg);
+      color: var(--btn-fg, #fff);
+      font-family: var(--font-display);
+      font-weight: 700; font-size: .93rem; letter-spacing: -0.01em;
+      border: 1px solid transparent;
+      cursor: pointer;
+      overflow: hidden;
+      isolation: isolate;
+      transition: transform var(--t) var(--ease), box-shadow var(--t) var(--ease),
+                  background-color var(--t) var(--ease), border-color var(--t) var(--ease), color var(--t) var(--ease);
+      -webkit-tap-highlight-color: transparent;
+    }
+    /* Buttons are often <a> elements. Anchor them to the same token so the
+       theme-aware link colour can never override the label colour. */
+    a.btn { color: var(--btn-fg, #fff); }
+    /* Shine sweep on hover */
+    .btn::after {
+      content: ""; position: absolute; inset: 0; z-index: -1;
+      background: linear-gradient(115deg, transparent 30%, rgba(255,255,255,.32) 50%, transparent 70%);
+      transform: translateX(-120%);
+      transition: transform .7s var(--ease);
+    }
+    .btn:hover { transform: translateY(-2px); box-shadow: var(--glow); color: var(--btn-fg, #fff); }
+    .btn:hover::after { transform: translateX(120%); }
+    .btn:active { transform: translateY(0) scale(.985); }
+    .btn svg { width: 17px; height: 17px; flex: none; }
+
+    .btn--primary { background: linear-gradient(135deg, var(--ocean-400), var(--ocean) 55%, var(--navy)); --btn-fg: #fff; }
+    .btn--ghost {
+      background: transparent; --btn-fg: var(--text);
+      border-color: var(--line-strong);
+    }
+    .btn--ghost:hover { border-color: var(--ocean-300); background: rgba(0, 168, 225, .1); box-shadow: none; }
+    .btn--light { background: #fff; --btn-fg: var(--navy); }
+    .btn--light:hover { --btn-fg: var(--navy); box-shadow: 0 20px 45px -18px rgba(255,255,255,.55); }
+    .btn--sm { padding: 9px 18px; font-size: .85rem; }
+    .btn--lg { padding: 16px 30px; font-size: 1rem; }
+    .btn--block { width: 100%; }
+
+    .link-arrow {
+      display: inline-flex; align-items: center; gap: 7px;
+      font-family: var(--font-display); font-weight: 700; font-size: .93rem;
+    }
+    .link-arrow svg { width: 16px; height: 16px; transition: transform var(--t) var(--ease); }
+    .link-arrow:hover svg { transform: translateX(4px); }
+
+    .icon-btn {
+      display: inline-grid; place-items: center;
+      width: 44px; height: 44px; border-radius: 50%;
+      background: var(--surface); border: 1px solid var(--line);
+      color: var(--text);
+      transition: transform var(--t) var(--ease), background-color var(--t) var(--ease), border-color var(--t) var(--ease);
+    }
+    .icon-btn:hover { transform: translateY(-2px); background: var(--surface-2); border-color: var(--ocean-300); }
+    .icon-btn svg { width: 19px; height: 19px; }
+
+    /* ==================================================================
+       5. CARDS & SURFACES
+       ================================================================== */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--r-lg);
+      padding: clamp(20px, 2.4vw, 30px);
+      position: relative;
+      transition: transform var(--t) var(--ease), border-color var(--t) var(--ease), box-shadow var(--t) var(--ease), background-color var(--t) var(--ease);
+    }
+    .card--hover:hover {
+      transform: translateY(-6px);
+      border-color: rgba(0, 168, 225, .45);
+      box-shadow: var(--shadow);
+      background: var(--surface-2);
+    }
+    .card__icon {
+      width: 48px; height: 48px; border-radius: 14px;
+      display: grid; place-items: center;
+      background: linear-gradient(140deg, rgba(0, 168, 225, .22), rgba(2, 62, 138, .28));
+      border: 1px solid rgba(0, 168, 225, .28);
+      color: var(--ocean-300);
+      margin-bottom: 18px;
+      transition: transform var(--t) var(--ease);
+    }
+    .card__icon svg { width: 22px; height: 22px; }
+    .card--hover:hover .card__icon { transform: scale(1.06) rotate(-3deg); }
+    .card p { font-size: .95rem; margin-bottom: 0; }
+
+    /* Chips / pills */
+    .chip {
+      display: inline-flex; align-items: center; gap: 7px;
+      padding: 6px 13px; border-radius: var(--r-pill);
+      background: var(--surface-2); border: 1px solid var(--line);
+      font-size: .82rem; color: var(--text-2); font-weight: 500;
+    }
+    .chip svg { width: 14px; height: 14px; color: var(--ocean-300); }
+
+    /* Feature check list */
+    .check-list { list-style: none; padding: 0; margin: 0 0 1.2em; }
+    .check-list li {
+      display: flex; gap: 11px; align-items: flex-start;
+      margin-bottom: 11px; color: var(--text-2); font-size: .95rem;
+    }
+    .check-list li::before {
+      content: ""; flex: none; width: 19px; height: 19px; margin-top: 3px;
+      border-radius: 50%;
+      background: rgba(0, 168, 225, .16);
+      border: 1px solid rgba(0, 168, 225, .4);
+      box-shadow: inset 0 0 0 3px var(--bg-2);
+    }
+    .check-list--tick li::before {
+      background: var(--ocean-400);
+      box-shadow: inset 0 0 0 4px var(--bg-2);
+    }
+
+    /* ==================================================================
+       6. PRELOADER
+       ================================================================== */
+    .preloader {
+      position: fixed; inset: 0; z-index: 10000;
+      display: grid; place-items: center;
+      background: var(--bg);
+      transition: opacity .55s var(--ease), visibility .55s var(--ease);
+    }
+    .preloader.is-done { opacity: 0; visibility: hidden; }
+    .preloader__inner { text-align: center; width: min(280px, 76vw); }
+    .preloader__mark {
+      width: 62px; height: 62px; margin: 0 auto 22px;
+      border-radius: 18px;
+      background: linear-gradient(140deg, var(--ocean-400), var(--navy));
+      display: grid; place-items: center;
+      box-shadow: var(--glow);
+      animation: markPulse 1.8s var(--ease) infinite;
+    }
+    .preloader__mark svg { width: 30px; height: 30px; color: #fff; }
+    .preloader__label {
+      font-family: var(--font-mono); font-size: .78rem; letter-spacing: .28em;
+      text-transform: uppercase; color: var(--muted); margin-bottom: 16px;
+    }
+    .preloader__bar { height: 3px; background: var(--line); border-radius: 3px; overflow: hidden; }
+    .preloader__fill {
+      height: 100%; width: 0%;
+      background: linear-gradient(90deg, var(--ocean-400), var(--navy));
+      border-radius: 3px;
+      transition: width .3s var(--ease);
+    }
+    @keyframes markPulse {
+      0%, 100% { transform: scale(1); }
+      50%      { transform: scale(1.07); }
+    }
+
+    /* ==================================================================
+       7. HEADER / NAVIGATION (fixed)
+       ================================================================== */
+    .site-header {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 900;
+      height: var(--nav-h);
+      display: flex; align-items: center;
+      transition: background-color var(--t) var(--ease), box-shadow var(--t) var(--ease),
+                  border-color var(--t) var(--ease), height var(--t) var(--ease);
+      border-bottom: 1px solid transparent;
+    }
+    .site-header.is-stuck {
+      background: color-mix(in srgb, var(--bg) 82%, transparent);
+      backdrop-filter: blur(14px) saturate(160%);
+      -webkit-backdrop-filter: blur(14px) saturate(160%);
+      border-bottom-color: var(--line);
+      box-shadow: 0 10px 40px -26px rgba(0,0,0,.9);
+    }
+    .nav { display: flex; align-items: center; gap: 22px; width: 100%; }
+
+    .brand {
+      display: inline-flex; align-items: center; gap: 11px;
+      font-family: var(--font-display); font-weight: 800; font-size: 1.24rem;
+      letter-spacing: -.03em; color: var(--text); flex: none;
+    }
+    .brand:hover { color: var(--text); }
+    .brand__mark {
+      width: 38px; height: 38px; border-radius: 11px;
+      background: linear-gradient(140deg, var(--ocean-400), var(--navy));
+      display: grid; place-items: center; box-shadow: 0 8px 20px -10px rgba(0,119,182,.9);
+      transition: transform var(--t) var(--ease);
+    }
+    .brand:hover .brand__mark { transform: rotate(-6deg) scale(1.04); }
+    .brand__mark svg { width: 21px; height: 21px; color: #fff; }
+    .brand__tag {
+      font-family: var(--font-mono); font-size: .64rem; letter-spacing: .2em;
+      text-transform: uppercase; color: var(--ocean-300);
+      border-left: 1px solid var(--line-strong); padding-left: 11px; margin-left: 2px;
+      align-self: center;
+    }
+
+    .nav__links {
+      display: flex; align-items: center; gap: 4px;
+      list-style: none; margin: 0 auto 0 12px; padding: 0;
+    }
+    .nav__links li { margin: 0; }
+    .nav__link {
+      display: inline-block; padding: 9px 14px; border-radius: var(--r-sm);
+      font-size: .92rem; font-weight: 500; color: var(--text-2);
+      position: relative; transition: color var(--t-fast) var(--ease), background-color var(--t-fast) var(--ease);
+    }
+    .nav__link::after {
+      content: ""; position: absolute; left: 14px; right: 14px; bottom: 4px; height: 2px;
+      border-radius: 2px; background: linear-gradient(90deg, var(--ocean-400), var(--navy));
+      transform: scaleX(0); transform-origin: left;
+      transition: transform var(--t) var(--ease);
+    }
+    .nav__link:hover { color: var(--text); background: var(--surface-2); }
+    .nav__link:hover::after, .nav__link[aria-current="page"]::after { transform: scaleX(1); }
+    .nav__link[aria-current="page"] { color: var(--text); }
+
+    .nav__actions { display: flex; align-items: center; gap: 10px; margin-left: auto; }
+
+    /* Hamburger */
+    .nav__toggle {
+      display: none; width: 44px; height: 44px; border-radius: 12px;
+      border: 1px solid var(--line); background: var(--surface);
+      place-items: center; color: var(--text);
+    }
+    .nav__toggle span {
+      display: block; width: 19px; height: 2px; border-radius: 2px; background: currentColor;
+      transition: transform var(--t) var(--ease), opacity var(--t-fast) var(--ease);
+    }
+    .nav__toggle span + span { margin-top: 4px; }
+    .nav__toggle[aria-expanded="true"] span:nth-child(1) { transform: translateY(6px) rotate(45deg); }
+    .nav__toggle[aria-expanded="true"] span:nth-child(2) { opacity: 0; }
+    .nav__toggle[aria-expanded="true"] span:nth-child(3) { transform: translateY(-6px) rotate(-45deg); }
+
+    /* Mobile drawer */
+    .mobile-menu {
+      position: fixed; inset: 0; z-index: 890;
+      background: color-mix(in srgb, var(--bg) 94%, transparent);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      opacity: 0; visibility: hidden;
+      transition: opacity var(--t) var(--ease), visibility var(--t) var(--ease);
+      display: flex; flex-direction: column; justify-content: center;
+      padding: calc(var(--nav-h) + 20px) var(--gutter) 40px;
+      overflow-y: auto;
+    }
+    .mobile-menu.is-open { opacity: 1; visibility: visible; }
+    .mobile-menu__list { list-style: none; margin: 0 0 26px; padding: 0; display: grid; gap: 4px; }
+    .mobile-menu__list li { margin: 0; }
+    .mobile-menu__list a {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 15px 4px; font-family: var(--font-display);
+      font-size: 1.42rem; font-weight: 700; color: var(--text);
+      border-bottom: 1px solid var(--line);
+    }
+    .mobile-menu__list a span { color: var(--ocean-300); font-size: .8rem; font-family: var(--font-mono); }
+    .mobile-menu__meta { display: grid; gap: 10px; margin-bottom: 24px; }
+    .mobile-menu__meta a { color: var(--text-2); font-size: .95rem; display: flex; align-items: center; gap: 9px; }
+    .mobile-menu__meta a svg { width: 16px; height: 16px; color: var(--ocean-300); }
+
+    /* ==================================================================
+       8. HERO + PARTICLE CANVAS
+       ================================================================== */
+    .hero {
+      position: relative;
+      min-height: min(94vh, 900px);
+      display: flex; align-items: center;
+      padding-top: calc(var(--nav-h) + clamp(30px, 5vw, 60px));
+      padding-bottom: clamp(40px, 6vw, 80px);
+      overflow: hidden;
+      isolation: isolate;
+    }
+    .hero__canvas {
+      position: absolute; inset: 0; width: 100%; height: 100%;
+      z-index: -3; display: block;
+    }
+    .hero__gradient {
+      position: absolute; inset: 0; z-index: -2;
+      background:
+        radial-gradient(900px 500px at 78% 12%, rgba(0, 119, 182, .28), transparent 62%),
+        radial-gradient(760px 520px at 12% 88%, rgba(2, 62, 138, .42), transparent 66%),
+        linear-gradient(180deg, transparent 40%, var(--bg) 96%);
+    }
+    .hero__grid {
+      position: absolute; inset: 0; z-index: -1; pointer-events: none;
+      background-image:
+        linear-gradient(var(--line) 1px, transparent 1px),
+        linear-gradient(90deg, var(--line) 1px, transparent 1px);
+      background-size: 64px 64px;
+      mask-image: radial-gradient(ellipse 70% 60% at 50% 40%, #000 20%, transparent 78%);
+      -webkit-mask-image: radial-gradient(ellipse 70% 60% at 50% 40%, #000 20%, transparent 78%);
+      opacity: .5;
+    }
+    .hero__inner {
+      display: grid; grid-template-columns: 1.05fr .95fr;
+      gap: clamp(30px, 5vw, 64px); align-items: center; width: 100%;
+    }
+    .hero__copy { max-width: 640px; }
+    .hero__title { margin-bottom: 20px; }
+    .hero__title .accent {
+      background: linear-gradient(120deg, var(--ocean-300), var(--ocean-400) 40%, var(--navy));
+      -webkit-background-clip: text; background-clip: text; color: transparent;
+    }
+    .hero__lead { font-size: clamp(1rem, 1.5vw, 1.13rem); margin-bottom: 28px; max-width: 55ch; }
+    .hero__actions { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 30px; }
+    .hero__trust { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 22px; list-style: none; margin: 0; padding: 0; }
+    .hero__trust-item { display: flex; align-items: center; gap: 8px; font-size: .88rem; color: var(--muted); margin: 0; }
+    .hero__trust-item svg { width: 16px; height: 16px; color: var(--ocean-300); }
+
+    /* 3D-ish product mock card */
+    .hero__visual { perspective: 1400px; }
+    .hero-panel {
+      position: relative;
+      border-radius: var(--r-xl);
+      background: linear-gradient(160deg, rgba(255,255,255,.09), rgba(255,255,255,.03));
+      border: 1px solid var(--line-strong);
+      box-shadow: var(--shadow-lg);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      transform: rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+      transition: transform .35s var(--ease);
+      /* The floating badges sit outside the panel, so overflow must stay visible */
+      overflow: visible;
+    }
+    .hero-panel::before {
+      content: ""; position: absolute; inset: -1px; border-radius: inherit; padding: 1px;
+      background: linear-gradient(140deg, rgba(56,189,248,.55), transparent 40%, transparent 60%, rgba(0,119,182,.4));
+      -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+      -webkit-mask-composite: xor; mask-composite: exclude;
+      pointer-events: none;
+    }
+    .hero-panel__bar {
+      display: flex; align-items: center; gap: 7px;
+      padding: 13px 16px; border-bottom: 1px solid var(--line);
+      background: rgba(0,0,0,.16);
+      border-radius: var(--r-xl) var(--r-xl) 0 0;
+    }
+    .hero-panel__dot { width: 10px; height: 10px; border-radius: 50%; background: var(--line-strong); }
+    .hero-panel__dot:nth-child(1) { background: #ff5f57; }
+    .hero-panel__dot:nth-child(2) { background: #febc2e; }
+    .hero-panel__dot:nth-child(3) { background: #28c840; }
+    .hero-panel__path {
+      margin-left: 12px; font-family: var(--font-mono); font-size: .74rem; color: var(--muted);
+    }
+    .hero-panel__body { padding: 20px 20px 44px; display: grid; gap: 14px; border-radius: 0 0 var(--r-xl) var(--r-xl); }
+    .hero-panel__row { display: grid; gap: 8px; }
+    .hero-panel__row--chips { display: flex; flex-wrap: wrap; gap: 8px; }
+    .hero-panel__label { font-family: var(--font-mono); font-size: .7rem; color: var(--muted); letter-spacing: .08em; text-transform: uppercase; }
+    .hero-panel__value { font-family: var(--font-display); font-weight: 700; font-size: 1.05rem; }
+    .hero-panel__bars { display: flex; align-items: flex-end; gap: 7px; height: 78px; }
+    /* Each bar carries its own inline height; the animation only modulates
+       scale/opacity so the chart silhouette stays readable. */
+    .hero-panel__bars i {
+      flex: 1; min-height: 6px; border-radius: 4px 4px 2px 2px;
+      background: linear-gradient(180deg, var(--ocean-300), var(--navy));
+      transform-origin: bottom; animation: barGrow 2.6s var(--ease) infinite alternate;
+    }
+    @keyframes barGrow { from { transform: scaleY(.5); opacity: .5; } to { transform: scaleY(1); opacity: 1; } }
+    .hero-panel__chip {
+      display: inline-flex; align-items: center; gap: 6px;
+      font-size: .74rem; font-family: var(--font-mono); color: var(--ocean-300);
+      background: rgba(0,119,182,.14); border: 1px solid rgba(0,168,225,.3);
+      padding: 5px 11px; border-radius: var(--r-pill);
+    }
+    .hero-panel__chip svg { width: 13px; height: 13px; }
+    .hero-panel__float {
+      position: absolute; display: flex; align-items: center; gap: 10px;
+      padding: 11px 15px; border-radius: var(--r);
+      background: color-mix(in srgb, var(--bg-3) 88%, transparent);
+      border: 1px solid var(--line-strong); box-shadow: var(--shadow);
+      font-size: .82rem; font-weight: 600; backdrop-filter: blur(10px);
+      animation: floaty 5s ease-in-out infinite;
+    }
+    .hero-panel__float svg { width: 16px; height: 16px; color: var(--ocean-300); }
+    /* The badges straddle the panel corners so they never cover content */
+    .hero-panel__float--a { top: -16px; right: 22px; }
+    .hero-panel__float--b { bottom: -16px; left: 22px; animation-delay: -2.5s; }
+    @keyframes floaty { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-7px); } }
+
+    /* Marquee of client logos */
+    .logos { padding-block: 26px; border-block: 1px solid var(--line); background: var(--bg-2); }
+    .logos__label {
+      text-align: center; font-family: var(--font-mono); font-size: .72rem;
+      letter-spacing: .2em; text-transform: uppercase; color: var(--muted); margin-bottom: 18px;
+    }
+    .logos__track {
+      display: flex; gap: 44px; align-items: center; overflow: hidden;
+      mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
+      -webkit-mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
+    }
+    .logos__track ul { display: flex; gap: 44px; list-style: none; margin: 0; padding: 0; animation: marquee 32s linear infinite; }
+    .logos__track li { margin: 0; flex: none; }
+    .logos__item {
+      font-family: var(--font-display); font-weight: 800; font-size: 1.08rem;
+      letter-spacing: -.02em; color: var(--muted); opacity: .65;
+      display: inline-flex; align-items: center; gap: 8px; white-space: nowrap;
+      transition: opacity var(--t) var(--ease), color var(--t) var(--ease);
+    }
+    .logos__item:hover { opacity: 1; color: var(--text); }
+    .logos__item svg { width: 18px; height: 18px; color: var(--ocean-300); opacity: .9; }
+    @keyframes marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+    .logos:hover .logos__track ul { animation-play-state: paused; }
+
+    /* ==================================================================
+       9. STATS COUNTER
+       ================================================================== */
+    .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1px; background: var(--line); border-radius: var(--r-lg); overflow: hidden; }
+    .stat {
+      background: var(--bg); padding: clamp(22px, 3vw, 34px) clamp(16px, 2vw, 26px);
+      text-align: center; transition: background-color var(--t) var(--ease);
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+    }
+    .stat:hover { background: var(--bg-2); }
+    .stat__value {
+      font-family: var(--font-display); font-weight: 800;
+      font-size: clamp(2rem, 4.2vw, 3rem); letter-spacing: -.04em;
+      background: linear-gradient(120deg, var(--ocean-300), var(--navy));
+      -webkit-background-clip: text; background-clip: text; color: transparent;
+      display: inline-flex; align-items: baseline;
+      line-height: 1.1;
+    }
+    .stat__suffix { font-size: .5em; margin-left: 2px; }
+    .stat__label { font-size: .86rem; color: var(--muted); margin-top: 6px; max-width: 20ch; text-wrap: balance; }
+    body[data-theme="light"] .stat__value {
+      background: linear-gradient(120deg, var(--ocean), var(--navy));
+      -webkit-background-clip: text; background-clip: text; color: transparent;
+    }
+
+    /* ==================================================================
+       10. ALTERNATING FEATURE ROWS (left ⇄ right)
+       ================================================================== */
+    .feature-row {
+      display: grid; grid-template-columns: 1fr 1fr; gap: clamp(28px, 5vw, 72px);
+      align-items: center; padding-block: clamp(18px, 2.4vw, 30px);
+    }
+    .feature-row + .feature-row { margin-top: clamp(26px, 4vw, 52px); }
+    .feature-row--flip .feature-row__media { order: -1; }
+    .feature-row__media {
+      position: relative; border-radius: var(--r-xl); overflow: hidden;
+      border: 1px solid var(--line); box-shadow: var(--shadow);
+      background: var(--bg-2);
+    }
+    .feature-row__media img { width: 100%; aspect-ratio: 16 / 11; object-fit: cover; transition: transform .8s var(--ease); }
+    .feature-row__media:hover img { transform: scale(1.06); }
+    .feature-row__badge {
+      position: absolute; left: 16px; bottom: 16px; z-index: 2;
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 9px 15px; border-radius: var(--r-pill);
+      background: color-mix(in srgb, var(--bg-3) 88%, transparent);
+      border: 1px solid var(--line-strong); backdrop-filter: blur(10px);
+      font-size: .82rem; font-weight: 600;
+    }
+    .feature-row__badge svg { width: 15px; height: 15px; color: var(--ocean-300); }
+    .feature-row__copy h3 { font-size: clamp(1.4rem, 2.6vw, 1.95rem); }
+    .feature-row__copy > p { font-size: 1.02rem; }
+    .feature-row__meta { display: flex; gap: 26px; margin-top: 20px; flex-wrap: wrap; }
+    .feature-row__meta div strong { display: block; font-family: var(--font-display); font-size: 1.3rem; letter-spacing: -.03em; }
+    .feature-row__meta div span { font-size: .82rem; color: var(--muted); }
+
+    /* Page header (inner pages) */
+    .page-head {
+      position: relative; padding-top: calc(var(--nav-h) + clamp(30px, 5vw, 60px));
+      padding-bottom: clamp(16px, 2vw, 24px);
+      overflow: hidden; isolation: isolate;
+    }
+    /* Sections that directly follow a page header start closer, so the
+       inner pages keep the same compact rhythm as the landing page. */
+    .page-head + .section { padding-top: clamp(22px, 2.8vw, 36px); }
+    .page-head__glow {
+      position: absolute; inset: 0; z-index: -1;
+      background: radial-gradient(760px 340px at 50% -10%, rgba(0,119,182,.30), transparent 65%);
+    }
+    /* On light pages the glow needs a darker tint to stay visible */
+    body[data-theme="light"] .page-head__glow {
+      background: radial-gradient(760px 340px at 50% -10%, rgba(0,119,182,.16), transparent 65%);
+    }
+    .page-head__inner { max-width: 760px; }
+    .page-head--center .page-head__inner { margin-inline: auto; text-align: center; }
+    .breadcrumbs { display: flex; gap: 8px; align-items: center; font-size: .82rem; color: var(--muted); margin-bottom: 16px; }
+    .breadcrumbs a { color: var(--muted); }
+    .breadcrumbs a:hover { color: var(--ocean-300); }
+    .breadcrumbs svg { width: 13px; height: 13px; opacity: .6; }
+
+    /* ==================================================================
+       11. PROCESS / STEPS
+       ================================================================== */
+    .steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: clamp(14px, 2vw, 22px); counter-reset: step; }
+    .step { position: relative; padding-top: 26px; }
+    .step::before {
+      counter-increment: step; content: "0" counter(step);
+      font-family: var(--font-mono); font-size: .78rem; letter-spacing: .14em;
+      color: var(--ocean-300); background: rgba(0,119,182,.12);
+      border: 1px solid rgba(0,168,225,.28); border-radius: var(--r-pill);
+      padding: 4px 12px; display: inline-block; margin-bottom: 14px;
+    }
+    .step h4 { margin-bottom: 6px; }
+    .step p { font-size: .93rem; margin: 0; }
+    .step::after {
+      content: ""; position: absolute; top: 12px; left: calc(100% - 4px); width: 26px; height: 1px;
+      background: var(--line-strong);
+    }
+    .steps .step:last-child::after { display: none; }
+
+    /* ==================================================================
+       12. TESTIMONIALS
+       ================================================================== */
+    .quote-card { display: flex; flex-direction: column; gap: 16px; }
+    .quote-card__stars { display: flex; gap: 3px; color: #fbbf24; }
+    .quote-card__stars svg { width: 15px; height: 15px; fill: currentColor; }
+    .quote-card blockquote { margin: 0; font-size: 1rem; color: var(--text-2); font-style: normal; }
+    .quote-card__author { display: flex; align-items: center; gap: 12px; margin-top: auto; padding-top: 6px; }
+    .quote-card__avatar {
+      width: 42px; height: 42px; border-radius: 50%; flex: none;
+      display: grid; place-items: center; font-weight: 700; font-size: .9rem;
+      background: linear-gradient(140deg, var(--ocean-400), var(--navy)); color: #fff;
+      font-family: var(--font-display);
+    }
+    .quote-card__author strong { display: block; font-size: .92rem; }
+    .quote-card__author span { font-size: .8rem; color: var(--muted); }
+
+    /* ==================================================================
+       13. PRICING
+       ================================================================== */
+    .pricing-toggle {
+      display: inline-flex; padding: 5px; gap: 4px; border-radius: var(--r-pill);
+      background: var(--surface-2); border: 1px solid var(--line); margin: 0 auto 34px;
+    }
+    .pricing-toggle button {
+      padding: 10px 22px; border-radius: var(--r-pill); font-size: .89rem; font-weight: 600;
+      color: var(--muted); transition: background-color var(--t) var(--ease), color var(--t) var(--ease);
+      display: inline-flex; align-items: center; gap: 8px;
+    }
+    .pricing-toggle button[aria-pressed="true"] { background: var(--ocean); color: #fff; box-shadow: var(--shadow-sm); }
+    .pricing-toggle small { font-family: var(--font-mono); font-size: .7rem; opacity: .85; }
+
+    .price-card {
+      display: flex; flex-direction: column;
+      background: var(--surface); border: 1px solid var(--line);
+      border-radius: var(--r-xl); padding: clamp(24px, 3vw, 34px);
+      position: relative; overflow: hidden;
+      transition: transform var(--t) var(--ease), box-shadow var(--t) var(--ease), border-color var(--t) var(--ease);
+    }
+    .price-card:hover { transform: translateY(-6px); box-shadow: var(--shadow); border-color: var(--line-strong); }
+    .price-card--featured {
+      border-color: transparent;
+      background: linear-gradient(165deg, var(--navy-900), var(--navy) 65%, #012a63);
+      color: #fff; box-shadow: var(--shadow-lg);
+    }
+    body[data-theme="light"] .price-card--featured { background: linear-gradient(165deg, #012659, #023E8A 60%, #005f92); }
+    .price-card--featured::before {
+      content: ""; position: absolute; inset: 0;
+      background: radial-gradient(520px 220px at 50% 0%, rgba(56,189,248,.28), transparent 70%);
+      pointer-events: none;
+    }
+    .price-card__tag {
+      position: absolute; top: 18px; right: 18px; z-index: 2;
+      font-family: var(--font-mono); font-size: .68rem; letter-spacing: .12em; text-transform: uppercase;
+      background: var(--ocean-400); color: var(--navy-900); padding: 5px 11px; border-radius: var(--r-pill); font-weight: 700;
+    }
+    .price-card h3 { font-size: 1.2rem; margin-bottom: 4px; position: relative; }
+    .price-card__desc { font-size: .9rem; color: var(--muted); margin-bottom: 20px; min-height: 44px; position: relative; }
+    .price-card--featured .price-card__desc { color: rgba(255,255,255,.72); }
+    .price-card__price { display: flex; align-items: baseline; gap: 6px; margin-bottom: 6px; position: relative; }
+    .price-card__amount {
+      font-family: var(--font-display); font-weight: 800; font-size: clamp(2.1rem, 4vw, 2.7rem);
+      letter-spacing: -.045em; line-height: 1;
+    }
+    .price-card__period { font-size: .88rem; color: var(--muted); }
+    .price-card--featured .price-card__period { color: rgba(255,255,255,.7); }
+    .price-card__note { font-size: .8rem; color: var(--muted); margin-bottom: 22px; min-height: 20px; position: relative; }
+    .price-card--featured .price-card__note { color: rgba(255,255,255,.62); }
+    .price-card .btn { margin-bottom: 24px; position: relative; }
+    .price-card--featured .btn--ghost { --btn-fg: #fff; border-color: rgba(255,255,255,.32); }
+    .price-card--featured .btn--ghost:hover { background: rgba(255,255,255,.12); border-color: #fff; }
+    .price-card .check-list { margin-bottom: 0; }
+    .price-card--featured .check-list li { color: rgba(255,255,255,.85); }
+    .price-card--featured .check-list li::before { background: var(--ocean-300); box-shadow: inset 0 0 0 4px rgba(0,0,0,.25); }
+
+    /* Comparison table */
+    .table-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: var(--r-lg); background: var(--surface); }
+    table.compare { width: 100%; border-collapse: collapse; min-width: 640px; }
+    .compare caption { text-align: left; padding: 20px 22px 4px; font-family: var(--font-display); font-weight: 700; }
+    .compare th, .compare td { padding: 15px 22px; text-align: left; font-size: .93rem; border-bottom: 1px solid var(--line); }
+    .compare thead th {
+      font-family: var(--font-display); font-size: .8rem; letter-spacing: .1em; text-transform: uppercase;
+      color: var(--muted); font-weight: 700; background: var(--surface-2);
+    }
+    .compare tbody tr { transition: background-color var(--t-fast) var(--ease); }
+    .compare tbody tr:hover { background: var(--surface-2); }
+    .compare td:not(:first-child), .compare th:not(:first-child) { text-align: center; }
+    .compare td svg { width: 18px; height: 18px; color: var(--ocean); display: inline-block; }
+    .compare .dash { color: var(--muted); opacity: .5; }
+
+    /* ==================================================================
+       14. FAQ ACCORDION
+       ================================================================== */
+    .faq { display: grid; gap: 12px; max-width: 860px; margin-inline: auto; }
+    .faq__item {
+      border: 1px solid var(--line); border-radius: var(--r); background: var(--surface);
+      overflow: hidden; transition: border-color var(--t) var(--ease), background-color var(--t) var(--ease);
+    }
+    .faq__item.is-open { border-color: rgba(0,168,225,.45); background: var(--surface-2); }
+    .faq__q {
+      width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 18px;
+      padding: 19px 22px; text-align: left;
+      font-family: var(--font-display); font-weight: 700; font-size: 1rem; color: var(--text);
+    }
+    .faq__q:hover { color: var(--ocean-300); }
+    .faq__icon {
+      flex: none; width: 30px; height: 30px; border-radius: 50%;
+      display: grid; place-items: center; border: 1px solid var(--line-strong);
+      background: var(--surface-2); transition: transform var(--t) var(--ease), background-color var(--t) var(--ease), color var(--t) var(--ease);
+    }
+    .faq__icon svg { width: 16px; height: 16px; }
+    .faq__item.is-open .faq__icon { transform: rotate(180deg); background: var(--ocean); color: #fff; border-color: transparent; }
+    /* Collapsed panels are hidden from assistive tech as well as visually */
+    .faq__a { max-height: 0; overflow: hidden; visibility: hidden; transition: max-height var(--t-slow) var(--ease), visibility var(--t-slow); }
+    .faq__item.is-open .faq__a { visibility: visible; }
+    .faq__a-inner { padding: 0 22px 21px; color: var(--text-2); font-size: .95rem; }
+    .faq__a-inner p:last-child { margin-bottom: 0; }
+
+    /* ==================================================================
+       15. GALLERY + LIGHTBOX
+       ================================================================== */
+    .filters { display: flex; flex-wrap: wrap; gap: 9px; justify-content: center; margin-bottom: 30px; }
+    .filter-btn {
+      padding: 9px 18px; border-radius: var(--r-pill); font-size: .86rem; font-weight: 600;
+      color: var(--muted); border: 1px solid var(--line); background: var(--surface);
+      transition: all var(--t) var(--ease);
+    }
+    .filter-btn:hover { color: var(--text); border-color: var(--line-strong); }
+    .filter-btn[aria-pressed="true"] { background: var(--ocean); border-color: transparent; color: #fff; }
+
+    .gallery { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(12px, 1.6vw, 20px); }
+    .gallery__item {
+      position: relative; overflow: hidden; border-radius: var(--r-lg); cursor: pointer;
+      border: 1px solid var(--line); background: var(--bg-2); aspect-ratio: 4 / 3;
+      display: block; width: 100%; padding: 0; text-align: left;
+      transition: transform var(--t) var(--ease), box-shadow var(--t) var(--ease), border-color var(--t) var(--ease);
+    }
+    .gallery__item:hover { transform: translateY(-5px); box-shadow: var(--shadow); border-color: rgba(0,168,225,.4); }
+    .gallery__item img { width: 100%; height: 100%; object-fit: cover; transition: transform .9s var(--ease); }
+    .gallery__item:hover img { transform: scale(1.08); }
+    .gallery__item.is-hidden { display: none; }
+    .gallery__overlay {
+      position: absolute; inset: 0; z-index: 2;
+      background: linear-gradient(180deg, transparent 35%, rgba(1, 11, 27, .88));
+      opacity: 0; transition: opacity var(--t) var(--ease);
+      display: flex; flex-direction: column; justify-content: flex-end; padding: 18px;
+    }
+    .gallery__item:hover .gallery__overlay, .gallery__item:focus-visible .gallery__overlay { opacity: 1; }
+    .gallery__overlay strong { color: #fff; font-family: var(--font-display); font-size: 1rem; }
+    .gallery__overlay span { color: rgba(255,255,255,.72); font-size: .82rem; }
+    .gallery__tag {
+      position: absolute; top: 12px; left: 12px; z-index: 3;
+      font-family: var(--font-mono); font-size: .66rem; letter-spacing: .1em; text-transform: uppercase;
+      background: rgba(2, 11, 27, .7); border: 1px solid rgba(255,255,255,.16);
+      color: #cfe6ff; padding: 4px 10px; border-radius: var(--r-pill); backdrop-filter: blur(6px);
+    }
+
+    /* Lightbox */
+    .lightbox {
+      position: fixed; inset: 0; z-index: 9500;
+      display: grid; place-items: center;
+      background: rgba(2, 7, 15, .93); backdrop-filter: blur(10px);
+      opacity: 0; visibility: hidden; transition: opacity var(--t) var(--ease), visibility var(--t) var(--ease);
+      padding: clamp(16px, 4vw, 48px);
+    }
+    .lightbox.is-open { opacity: 1; visibility: visible; }
+    .lightbox__frame { max-width: 1080px; width: 100%; }
+    .lightbox__img {
+      width: 100%; max-height: 68vh; object-fit: contain; border-radius: var(--r-lg);
+      border: 1px solid rgba(255,255,255,.14); box-shadow: var(--shadow-lg); background: var(--bg-3);
+    }
+    .lightbox__bar { display: flex; align-items: center; justify-content: space-between; gap: 18px; margin-top: 18px; }
+    .lightbox__meta strong { color: #fff; font-family: var(--font-display); font-size: 1.05rem; display: block; }
+    .lightbox__meta span { color: rgba(255,255,255,.62); font-size: .87rem; }
+    .lightbox__nav { display: flex; align-items: center; gap: 10px; }
+    .lightbox__nav .icon-btn { background: rgba(255,255,255,.08); border-color: rgba(255,255,255,.18); color: #fff; }
+    .lightbox__nav .icon-btn:hover { background: rgba(255,255,255,.18); }
+    .lightbox__counter { color: rgba(255,255,255,.72); font-family: var(--font-mono); font-size: .84rem; }
+    .lightbox__close { position: fixed; top: clamp(14px, 3vw, 30px); right: clamp(14px, 3vw, 30px); z-index: 2; }
+
+    /* Case studies */
+    .case-card { display: flex; flex-direction: column; gap: 12px; }
+    .case-card__img { border-radius: var(--r); overflow: hidden; border: 1px solid var(--line); }
+    .case-card__img img { aspect-ratio: 16/10; object-fit: cover; width: 100%; transition: transform .8s var(--ease); }
+    .case-card:hover .case-card__img img { transform: scale(1.05); }
+    .case-card__kpis { display: flex; gap: 18px; flex-wrap: wrap; margin-top: 4px; }
+    .case-card__kpis div strong { display: block; font-family: var(--font-display); font-size: 1.15rem; letter-spacing: -.03em; }
+    .case-card__kpis div span { font-size: .78rem; color: var(--muted); }
+
+    /* ==================================================================
+       16. FORMS (contact + newsletter)
+       ================================================================== */
+    .form-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+    .field { display: flex; flex-direction: column; gap: 7px; }
+    .field--full { grid-column: 1 / -1; }
+    .field label { font-size: .84rem; font-weight: 600; color: var(--text); }
+    .field label .req { color: #fb7185; margin-left: 3px; }
+    .field input, .field select, .field textarea {
+      width: 100%; padding: 13px 15px; border-radius: var(--r-sm);
+      background: var(--surface); border: 1px solid var(--line-strong); color: var(--text);
+      font-size: .94rem; transition: border-color var(--t-fast) var(--ease), box-shadow var(--t-fast) var(--ease), background-color var(--t-fast) var(--ease);
+    }
+    .field select { appearance: none; cursor: pointer;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%238b9cb5' stroke-width='2.5' stroke-linecap='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+      background-repeat: no-repeat; background-position: right 14px center; padding-right: 40px;
+    }
+    .field textarea { resize: vertical; min-height: 138px; }
+    .field input::placeholder, .field textarea::placeholder { color: var(--muted); opacity: .75; }
+    .field input:focus, .field select:focus, .field textarea:focus {
+      outline: none; border-color: var(--ocean-300); box-shadow: var(--ring); background: var(--surface-2);
+    }
+    .field.is-invalid input, .field.is-invalid select, .field.is-invalid textarea {
+      border-color: #f87171; box-shadow: 0 0 0 3px rgba(248, 113, 113, .18);
+    }
+    .field__error {
+      font-size: .8rem; color: #fca5a5; display: none; align-items: center; gap: 5px;
+    }
+    .field.is-invalid .field__error { display: flex; }
+    .field__error svg { width: 13px; height: 13px; }
+
+    .checkbox { display: flex; gap: 11px; align-items: flex-start; font-size: .87rem; color: var(--text-2); }
+    /* Reset the generic .field input styling so the native checkbox renders correctly */
+    .checkbox input {
+      width: 18px; height: 18px; margin-top: 2px; accent-color: var(--ocean);
+      flex: none; cursor: pointer; padding: 0; border-radius: 4px;
+    }
+    .checkbox a { text-decoration: underline; text-underline-offset: 2px; }
+
+    .form-note { font-size: .82rem; color: var(--muted); }
+    .form-status {
+      margin-top: 14px; padding: 12px 15px; border-radius: var(--r-sm); font-size: .88rem;
+      display: none; align-items: flex-start; gap: 9px; border: 1px solid transparent;
+    }
+    .form-status.is-visible { display: flex; }
+    .form-status--ok { background: rgba(34, 197, 94, .1); border-color: rgba(34, 197, 94, .32); color: #86efac; }
+    .form-status--err { background: rgba(248, 113, 113, .1); border-color: rgba(248, 113, 113, .32); color: #fca5a5; }
+    .form-status svg { width: 17px; height: 17px; flex: none; margin-top: 1px; }
+    body[data-theme="light"] .form-status--ok { color: #15803d; }
+    body[data-theme="light"] .form-status--err { color: #b91c1c; }
+
+    /* Newsletter */
+    .newsletter {
+      display: grid; grid-template-columns: 1.1fr .9fr; gap: clamp(24px, 4vw, 52px);
+      align-items: center; padding: clamp(26px, 3.4vw, 42px);
+      border-radius: var(--r-xl); border: 1px solid var(--line);
+      background: linear-gradient(140deg, rgba(0,119,182,.14), rgba(2,62,138,.14));
+    }
+    .newsletter__form { display: flex; gap: 10px; flex-wrap: wrap; }
+    .newsletter__form .field { flex: 1 1 220px; }
+    .newsletter .field input { background: var(--surface); }
+
+    /* Contact info cards */
+    .info-list { display: grid; gap: 14px; }
+    .info-item {
+      display: flex; gap: 14px; align-items: flex-start; padding: 16px;
+      border: 1px solid var(--line); border-radius: var(--r); background: var(--surface);
+      transition: border-color var(--t) var(--ease), transform var(--t) var(--ease);
+    }
+    .info-item:hover { border-color: rgba(0,168,225,.4); transform: translateX(3px); }
+    .info-item__icon {
+      width: 40px; height: 40px; flex: none; border-radius: 11px; display: grid; place-items: center;
+      background: rgba(0,119,182,.14); border: 1px solid rgba(0,168,225,.26); color: var(--ocean-300);
+    }
+    .info-item__icon svg { width: 18px; height: 18px; }
+    .info-item strong { display: block; font-size: .93rem; }
+    .info-item span, .info-item a { font-size: .87rem; color: var(--muted); }
+
+    /* ==================================================================
+       17. CTA BAND
+       ================================================================== */
+    .cta-band {
+      position: relative; overflow: hidden; isolation: isolate;
+      border-radius: var(--r-xl); padding: clamp(34px, 5vw, 64px);
+      background: linear-gradient(135deg, var(--navy-900), var(--navy) 55%, var(--ocean-700));
+      color: #fff; text-align: center; box-shadow: var(--shadow-lg);
+    }
+    .cta-band::before {
+      content: ""; position: absolute; inset: 0; z-index: -1;
+      background: radial-gradient(600px 260px at 50% 0%, rgba(56,189,248,.3), transparent 68%);
+    }
+    .cta-band h2 { color: #fff; max-width: 20ch; margin-inline: auto; }
+    .cta-band p { color: rgba(255,255,255,.78); max-width: 56ch; margin-inline: auto; margin-bottom: 26px; }
+    .cta-band__actions { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+    .cta-band__actions .btn--ghost { --btn-fg: #fff; border-color: rgba(255,255,255,.34); }
+    .cta-band__actions .btn--ghost:hover { background: rgba(255,255,255,.12); border-color: #fff; }
+
+    /* ==================================================================
+       18. FOOTER
+       ================================================================== */
+    .site-footer {
+      background: var(--bg-2); border-top: 1px solid var(--line);
+      padding-block: clamp(38px, 5vw, 62px) clamp(24px, 3vw, 34px);
+      margin-top: clamp(30px, 5vw, 60px);
+    }
+    .footer__grid {
+      display: grid; grid-template-columns: 1.6fr repeat(3, 1fr); gap: clamp(24px, 3vw, 44px);
+    }
+    .footer__col h4 { font-size: .8rem; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); margin-bottom: 16px; font-weight: 700; }
+    .footer__col ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 10px; }
+    .footer__col li { margin: 0; }
+    .footer__col a { color: var(--text-2); font-size: .9rem; }
+    .footer__col a:hover { color: var(--ocean-300); }
+    .footer__about p { font-size: .9rem; max-width: 34ch; margin: 16px 0; }
+    .footer__social { display: flex; gap: 9px; }
+    .footer__social .icon-btn { width: 38px; height: 38px; }
+    .footer__social .icon-btn svg { width: 16px; height: 16px; }
+    .footer__bottom {
+      margin-top: clamp(26px, 3.4vw, 40px); padding-top: 20px; border-top: 1px solid var(--line);
+      display: flex; flex-wrap: wrap; gap: 14px; align-items: center; justify-content: space-between;
+      font-size: .84rem; color: var(--muted);
+    }
+    .footer__bottom nav { display: flex; gap: 18px; flex-wrap: wrap; }
+    .footer__bottom a { color: var(--muted); }
+    .footer__bottom a:hover { color: var(--ocean-300); }
+
+    /* ==================================================================
+       19. STICKY BOTTOM BAR + FLOATING CTA + BACK TO TOP
+       ================================================================== */
+    .sticky-bar {
+      position: fixed; left: 0; right: 0; bottom: 0; z-index: 880;
+      background: color-mix(in srgb, var(--bg-3) 90%, transparent);
+      backdrop-filter: blur(16px) saturate(150%);
+      -webkit-backdrop-filter: blur(16px) saturate(150%);
+      border-top: 1px solid var(--line-strong);
+      box-shadow: 0 -14px 40px -24px rgba(0,0,0,.9);
+      transition: transform var(--t-slow) var(--ease), background-color var(--t) var(--ease);
+    }
+    .sticky-bar__inner {
+      display: flex; align-items: center; gap: 20px;
+      min-height: var(--bar-h);
+    }
+    .sticky-bar__msg { display: flex; align-items: center; gap: 10px; font-size: .88rem; color: var(--text-2); }
+    .sticky-bar__msg svg { width: 17px; height: 17px; color: #fbbf24; }
+    .sticky-bar__msg strong { color: var(--text); }
+    .sticky-bar__links { display: flex; gap: 4px; list-style: none; margin: 0 0 0 auto; padding: 0; }
+    .sticky-bar__links li { margin: 0; }
+    .sticky-bar__links a {
+      display: inline-block; padding: 7px 13px; border-radius: var(--r-sm);
+      font-size: .85rem; font-weight: 600; color: var(--muted);
+      transition: color var(--t-fast) var(--ease), background-color var(--t-fast) var(--ease);
+    }
+    .sticky-bar__links a:hover { color: var(--text); background: var(--surface-2); }
+    .sticky-bar__links a[aria-current="page"] { color: var(--ocean-300); }
+    body[data-theme="light"] .sticky-bar__links a[aria-current="page"] { color: var(--ocean-700); }
+    .sticky-bar__cta { display: flex; align-items: center; gap: 10px; margin-left: 8px; }
+    .sticky-bar__toggle {
+      display: none; width: 38px; height: 38px; border-radius: 10px; border: 1px solid var(--line);
+      background: var(--surface); place-items: center; color: var(--text);
+    }
+    .sticky-bar__toggle svg { width: 17px; height: 17px; transition: transform var(--t) var(--ease); }
+    .sticky-bar__toggle[aria-expanded="true"] svg { transform: rotate(180deg); }
+
+    /* Floating sticky CTA + back-to-top (right rail) */
+    .rail {
+      position: fixed; right: clamp(14px, 2.4vw, 26px); z-index: 870;
+      bottom: calc(var(--bar-h) + 20px);
+      display: flex; flex-direction: column; align-items: flex-end; gap: 10px;
+    }
+    .rail__cta {
+      display: inline-flex; align-items: center; gap: 9px;
+      padding: 13px 20px; border-radius: var(--r-pill);
+      background: linear-gradient(135deg, var(--ocean-400), var(--ocean) 60%, var(--navy));
+      color: #fff; font-family: var(--font-display); font-weight: 700; font-size: .88rem;
+      box-shadow: var(--shadow), var(--glow);
+      transition: transform var(--t) var(--ease), box-shadow var(--t) var(--ease);
+    }
+    a.rail__cta { color: #fff; }
+    .rail__cta:hover { transform: translateY(-3px) scale(1.02); color: #fff; }
+    .rail__cta svg { width: 17px; height: 17px; }
+    .rail__cta span { white-space: nowrap; }
+    .rail__to-top {
+      width: 44px; height: 44px; border-radius: 50%;
+      background: var(--surface-2); border: 1px solid var(--line-strong);
+      color: var(--text); display: grid; place-items: center;
+      backdrop-filter: blur(10px);
+      opacity: 0; visibility: hidden; transform: translateY(14px);
+      transition: opacity var(--t) var(--ease), visibility var(--t) var(--ease), transform var(--t) var(--ease), background-color var(--t) var(--ease);
+    }
+    .rail__to-top.is-visible { opacity: 1; visibility: visible; transform: translateY(0); }
+    .rail__to-top:hover { background: var(--ocean); color: #fff; border-color: transparent; }
+    .rail__to-top svg { width: 18px; height: 18px; }
+
+    /* ==================================================================
+       20. SCROLL REVEAL
+       ================================================================== */
+    [data-reveal] {
+      opacity: 0;
+      transform: translateY(26px);
+      transition: opacity .75s var(--ease-out), transform .75s var(--ease-out);
+      transition-delay: var(--d, 0ms);
+      will-change: opacity, transform;
+    }
+    [data-reveal="left"]  { transform: translateX(-32px); }
+    [data-reveal="right"] { transform: translateX(32px); }
+    [data-reveal="scale"] { transform: scale(.95); }
+    [data-reveal].is-visible { opacity: 1; transform: none; }
+
+    /* View switching (SPA-like page transitions) */
+    .view { display: none; }
+    .view.is-active { display: block; animation: viewIn .5s var(--ease-out) both; }
+    @keyframes viewIn {
+      from { opacity: 0; transform: translateY(14px); }
+      to   { opacity: 1; transform: none; }
+    }
+
+    /* ==================================================================
+       21. RESPONSIVE
+       ================================================================== */
+    @media (max-width: 1024px) {
+      .hero__inner { grid-template-columns: 1fr; }
+      .hero__copy { max-width: 100%; }
+      .hero__visual { max-width: 560px; margin-inline: auto; width: 100%; }
+      .hero { min-height: auto; }
+      .steps { grid-template-columns: repeat(2, 1fr); gap: 26px 18px; }
+      .step::after { display: none; }
+      .grid-4 { grid-template-columns: repeat(2, 1fr); }
+      .footer__grid { grid-template-columns: 1fr 1fr; }
+    }
+
+    @media (max-width: 900px) {
+      .nav__links, .nav__actions .btn { display: none; }
+      .nav__toggle { display: grid; }
+      .nav__actions { margin-left: auto; }
+      .feature-row { grid-template-columns: 1fr; }
+      .feature-row--flip .feature-row__media { order: 0; }
+      .gallery { grid-template-columns: repeat(2, 1fr); }
+      .newsletter { grid-template-columns: 1fr; }
+      .stats { grid-template-columns: repeat(2, 1fr); }
+      .footer__grid { grid-template-columns: 1fr 1fr; }
+      .footer__about { grid-column: 1 / -1; }
+      .grid--split { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 720px) {
+      :root { --bar-h: 60px; }
+      .grid-3, .grid-4 { grid-template-columns: 1fr; }
+      .grid-2 { grid-template-columns: 1fr; }
+      .form-grid { grid-template-columns: 1fr; }
+      .sticky-bar__msg { display: none; }
+      .sticky-bar__links {
+        position: absolute; left: 0; right: 0; bottom: 100%;
+        flex-direction: column; gap: 2px; margin: 0; padding: 12px var(--gutter) 16px;
+        background: var(--bg-3);
+        border-top: 1px solid var(--line); border-bottom: 1px solid var(--line);
+        box-shadow: 0 -18px 40px -18px rgba(0, 0, 0, .55);
+        transform: translateY(12px); opacity: 0; visibility: hidden;
+        transition: opacity var(--t) var(--ease), transform var(--t) var(--ease), visibility var(--t) var(--ease);
+      }      .sticky-bar__links.is-open { transform: translateY(0); opacity: 1; visibility: visible; }
+      .sticky-bar__links a { display: block; padding: 12px 4px; border-bottom: 1px solid var(--line); }
+      .sticky-bar__links li:last-child a { border-bottom: 0; }
+      .sticky-bar__cta { margin-left: auto; }
+      .sticky-bar__toggle { display: grid; }
+      .sticky-bar__links { display: flex; }
+      .rail { bottom: calc(var(--bar-h) + 14px); right: 12px; }
+      .rail__cta span { display: none; }
+      .rail__cta { padding: 13px; }
+      .hero-panel__float--a { top: -14px; right: 12px; }
+      .hero-panel__float--b { bottom: -14px; left: 12px; }
+    }
+
+    @media (max-width: 520px) {
+      .gallery { grid-template-columns: 1fr; }
+      .stats { grid-template-columns: 1fr; }
+      .brand__tag { display: none; }
+      .hero__actions .btn { width: 100%; }
+    }
+
+    /* ==================================================================
+       22. REDUCED MOTION / PRINT
+       ================================================================== */
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: .001ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: .001ms !important;
+        scroll-behavior: auto !important;
+      }
+      [data-reveal] { opacity: 1 !important; transform: none !important; }
+      .hero__canvas { display: none; }
+    }
+
+    @media print {
+      .site-header, .sticky-bar, .rail, .preloader, .mobile-menu, .lightbox { display: none !important; }
+      body { background: #fff; color: #000; padding-bottom: 0; }
+      .view { display: block !important; }
+    }
+  </style>
+</head>
+
+<body data-theme="dark">
+
+  <!-- ==================================================================
+       PRELOADER — shown while the page assets settle
+       ================================================================== -->
+  <div class="preloader" id="preloader" role="status" aria-live="polite" aria-label="Loading Kairo">
+    <div class="preloader__inner">
+      <div class="preloader__mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M5 3v18M5 12l14-9M5 12l14 9"/>
+        </svg>
+      </div>
+      <p class="preloader__label">Kairo</p>
+      <div class="preloader__bar"><div class="preloader__fill" id="preloaderFill"></div></div>
+      <span class="sr-only">Loading content, please wait.</span>
+    </div>
+  </div>
+
+  <!-- Keyboard accessibility shortcut -->
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <!-- ==================================================================
+       HEADER — fixed navigation
+       ================================================================== -->
+  <header class="site-header" id="siteHeader">
+    <div class="container">
+      <nav class="nav" aria-label="Primary">
+        <a class="brand" href="#view-home" data-route="home" aria-label="Kairo — home">
+          <span class="brand__mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M5 3v18M5 12l14-9M5 12l14 9"/>
+            </svg>
+          </span>
+          <span>Kairo</span>
+          <span class="brand__tag">Tech</span>
+        </a>
+
+        <ul class="nav__links" id="navLinks">
+          <li><a class="nav__link" href="#view-home"     data-route="home">Home</a></li>
+          <li><a class="nav__link" href="#view-services" data-route="services">Services</a></li>
+          <li><a class="nav__link" href="#view-pricing"  data-route="pricing">Pricing</a></li>
+          <li><a class="nav__link" href="#view-showcase" data-route="showcase">Work</a></li>
+          <li><a class="nav__link" href="#view-contact"  data-route="contact">Contact</a></li>
+        </ul>
+
+        <div class="nav__actions">
+          <a class="btn btn--ghost btn--sm" href="#view-contact" data-route="contact">Sign in</a>
+          <a class="btn btn--primary btn--sm" href="#view-contact" data-route="contact">
+            Start a project <i data-lucide="arrow-right" aria-hidden="true"></i>
+          </a>
+          <button class="nav__toggle" id="navToggle" aria-expanded="false" aria-controls="mobileMenu" aria-label="Open menu">
+            <span></span><span></span><span></span>
+          </button>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Mobile drawer -->
+  <div class="mobile-menu" id="mobileMenu" aria-hidden="true">
+    <ul class="mobile-menu__list">
+      <li><a href="#view-home"     data-route="home">Home     <span>01</span></a></li>
+      <li><a href="#view-services" data-route="services">Services <span>02</span></a></li>
+      <li><a href="#view-pricing"  data-route="pricing">Pricing  <span>03</span></a></li>
+      <li><a href="#view-showcase" data-route="showcase">Work     <span>04</span></a></li>
+      <li><a href="#view-contact"  data-route="contact">Contact  <span>05</span></a></li>
+    </ul>
+    <div class="mobile-menu__meta">
+      <a href="mailto:hello@kairo.studio"><i data-lucide="mail" aria-hidden="true"></i> hello@kairo.studio</a>
+      <a href="tel:+14155550182"><i data-lucide="phone" aria-hidden="true"></i> +1 (415) 555-0182</a>
+    </div>
+    <a class="btn btn--primary btn--block" href="#view-contact" data-route="contact">
+      Book an intro call <i data-lucide="arrow-right" aria-hidden="true"></i>
+    </a>
+  </div>
+
+  <!-- ==================================================================
+       MAIN — five hash-routed "pages"
+       ================================================================== -->
+  <main id="main">
+
+    <!-- ============================================================
+         PAGE 1 — HOME
+         ============================================================ -->
+    <section class="view" id="view-home" data-view="home" aria-labelledby="home-title">
+
+      <!-- Hero with interactive particle canvas -->
+      <div class="hero">
+        <canvas class="hero__canvas" id="heroCanvas" aria-hidden="true"></canvas>
+        <div class="hero__gradient" aria-hidden="true"></div>
+        <div class="hero__grid" aria-hidden="true"></div>
+
+        <div class="container">
+          <div class="hero__inner">
+            <div class="hero__copy">
+              <span class="eyebrow" data-reveal="up">Freelance engineering studio</span>
+              <h1 class="hero__title" id="home-title" data-reveal="up" style="--d:80ms">
+                Senior engineers who <span class="accent">ship</span>, not hand-offs.
+              </h1>
+              <p class="hero__lead" data-reveal="up" style="--d:160ms">
+                Kairo is an independent tech practice building web platforms, APIs and MVPs
+                for teams who need momentum. One senior team, fixed scope, and a cadence you can plan around.
+              </p>
+              <div class="hero__actions" data-reveal="up" style="--d:240ms">
+                <a class="btn btn--primary btn--lg" href="#view-contact" data-route="contact">
+                  Start a project <i data-lucide="arrow-right" aria-hidden="true"></i>
+                </a>
+                <a class="btn btn--ghost btn--lg" href="#view-showcase" data-route="showcase">
+                  <i data-lucide="play" aria-hidden="true"></i> See selected work
+                </a>
+              </div>
+              <ul class="hero__trust" data-reveal="up" style="--d:320ms">
+                <li class="hero__trust-item"><i data-lucide="circle-check" aria-hidden="true"></i> 4.9/5 average client rating</li>
+                <li class="hero__trust-item"><i data-lucide="circle-check" aria-hidden="true"></i> 98% retention past year one</li>
+                <li class="hero__trust-item"><i data-lucide="circle-check" aria-hidden="true"></i> NDA &amp; IP assigned to you</li>
+              </ul>
+            </div>
+
+            <!-- Floating dashboard mock (3D tilt on mouse move) -->
+            <div class="hero__visual" id="heroVisual" data-reveal="scale" style="--d:260ms">
+              <div class="hero-panel">
+                <div class="hero-panel__bar">
+                  <span class="hero-panel__dot"></span><span class="hero-panel__dot"></span><span class="hero-panel__dot"></span>
+                  <span class="hero-panel__path">kairo / delivery-dashboard</span>
+                </div>
+                <div class="hero-panel__body">
+                  <div class="hero-panel__row">
+                    <span class="hero-panel__label">Active sprint</span>
+                    <span class="hero-panel__value">Atlas Billing · Week 3 of 6</span>
+                  </div>
+                  <div class="hero-panel__bars" aria-hidden="true">
+                    <i style="height:42%;animation-duration:2.1s"></i>
+                    <i style="height:58%;animation-duration:2.9s"></i>
+                    <i style="height:34%;animation-duration:2.4s"></i>
+                    <i style="height:74%;animation-duration:3.3s"></i>
+                    <i style="height:50%;animation-duration:2.6s"></i>
+                    <i style="height:88%;animation-duration:3.8s"></i>
+                    <i style="height:63%;animation-duration:2.2s"></i>
+                    <i style="height:46%;animation-duration:3.1s"></i>
+                    <i style="height:79%;animation-duration:2.7s"></i>
+                    <i style="height:56%;animation-duration:3.5s"></i>
+                  </div>
+                  <div class="hero-panel__row hero-panel__row--chips">
+                    <span class="hero-panel__chip"><i data-lucide="check" aria-hidden="true"></i> 41 tickets shipped</span>
+                    <span class="hero-panel__chip"><i data-lucide="gauge" aria-hidden="true"></i> 98.6% uptime</span>
+                  </div>
+                </div>
+                <div class="hero-panel__float hero-panel__float--a">
+                  <i data-lucide="zap" aria-hidden="true"></i> Deployed 2h ago
+                </div>
+                <div class="hero-panel__float hero-panel__float--b">
+                  <i data-lucide="shield" aria-hidden="true"></i> Zero criticals
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Client logo marquee -->
+      <section class="logos" aria-label="Selected clients">
+        <div class="container">
+          <p class="logos__label">Trusted by product teams at</p>
+          <div class="logos__track">
+            <ul>
+              <li><span class="logos__item"><i data-lucide="layers" aria-hidden="true"></i> Northwind</span></li>
+              <li><span class="logos__item"><i data-lucide="terminal" aria-hidden="true"></i> Vertex Labs</span></li>
+              <li><span class="logos__item"><i data-lucide="rocket" aria-hidden="true"></i> Lumenly</span></li>
+              <li><span class="logos__item"><i data-lucide="cpu" aria-hidden="true"></i> Quanta</span></li>
+              <li><span class="logos__item"><i data-lucide="database" aria-hidden="true"></i> Helix Data</span></li>
+              <li><span class="logos__item"><i data-lucide="workflow" aria-hidden="true"></i> Orbitflow</span></li>
+              <li><span class="logos__item"><i data-lucide="shield" aria-hidden="true"></i> Sentinel</span></li>
+              <li><span class="logos__item"><i data-lucide="globe" aria-hidden="true"></i> Meridian</span></li>
+              <!-- duplicated set for a seamless marquee loop -->
+              <li aria-hidden="true"><span class="logos__item"><i data-lucide="layers"></i> Northwind</span></li>
+              <li aria-hidden="true"><span class="logos__item"><i data-lucide="terminal"></i> Vertex Labs</span></li>
+              <li aria-hidden="true"><span class="logos__item"><i data-lucide="rocket"></i> Lumenly</span></li>
+              <li aria-hidden="true"><span class="logos__item"><i data-lucide="cpu"></i> Quanta</span></li>
+              <li aria-hidden="true"><span class="logos__item"><i data-lucide="database"></i> Helix Data</span></li>
+              <li aria-hidden="true"><span class="logos__item"><i data-lucide="workflow"></i> Orbitflow</span></li>
+              <li aria-hidden="true"><span class="logos__item"><i data-lucide="shield"></i> Sentinel</span></li>
+              <li aria-hidden="true"><span class="logos__item"><i data-lucide="globe"></i> Meridian</span></li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- Animated statistics counters -->
+      <section class="section section--tight" aria-labelledby="stats-title">
+        <div class="container">
+          <div class="section-head section-head--center">
+            <span class="eyebrow" data-reveal="up">By the numbers</span>
+            <h2 id="stats-title" data-reveal="up" style="--d:80ms">Nine years of shipping, measured</h2>
+            <p data-reveal="up" style="--d:140ms">Real numbers from real engagements — no vanity metrics, no ghost case studies.</p>
+          </div>
+
+          <div class="stats" data-reveal="up">
+            <div class="stat">
+              <span class="stat__value"><span data-count="128">0</span><span class="stat__suffix">+</span></span>
+              <span class="stat__label">Projects shipped</span>
+            </div>
+            <div class="stat">
+              <span class="stat__value"><span data-count="9">0</span><span class="stat__suffix">yrs</span></span>
+              <span class="stat__label">Independent practice</span>
+            </div>
+            <div class="stat">
+              <span class="stat__value"><span data-count="98">0</span><span class="stat__suffix">%</span></span>
+              <span class="stat__label">Client retention</span>
+            </div>
+            <div class="stat">
+              <span class="stat__value"><span data-count="21">0</span><span class="stat__suffix">d</span></span>
+              <span class="stat__label">Median time to first release</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Alternating feature rows -->
+      <section class="section section--alt section--mesh" aria-labelledby="services-preview-title">
+        <div class="container">
+          <div class="section-head">
+            <span class="eyebrow" data-reveal="up">What we do</span>
+            <h2 id="services-preview-title" data-reveal="up" style="--d:80ms">Four ways teams plug Kairo in</h2>
+            <p data-reveal="up" style="--d:140ms">Most engagements start with one of these — then expand once the first release proves the direction.</p>
+          </div>
+
+          <!-- Row 1 -->
+          <article class="feature-row">
+            <div class="feature-row__media" data-reveal="left">
+              <img src="https://picsum.photos/seed/kairo-platform/900/620" alt="Dashboard interface built by Kairo showing live product analytics" loading="lazy" width="900" height="620" />
+              <span class="feature-row__badge"><i data-lucide="gauge" aria-hidden="true"></i> Avg. Lighthouse 97</span>
+            </div>
+            <div class="feature-row__copy" data-reveal="right">
+              <span class="eyebrow">01 — Product engineering</span>
+              <h3>Web platforms that stay fast after launch</h3>
+              <p>Design systems, dashboards and customer-facing apps built on a foundation that a small team can own. We hand over the codebase, the runbooks and the reasoning behind every architectural call.</p>
+              <ul class="check-list check-list--tick">
+                <li>Next.js / React front-ends with typed design systems</li>
+                <li>Accessibility (WCAG 2.2 AA) baked into the component layer</li>
+                <li>CI/CD, preview environments and release notes</li>
+              </ul>
+              <a class="link-arrow" href="#view-services" data-route="services">Explore product engineering <i data-lucide="arrow-right" aria-hidden="true"></i></a>
+            </div>
+          </article>
+
+          <!-- Row 2 (flipped) -->
+          <article class="feature-row feature-row--flip">
+            <div class="feature-row__media" data-reveal="right">
+              <img src="https://picsum.photos/seed/kairo-api/900/620" alt="API infrastructure diagram with service nodes and data pipelines" loading="lazy" width="900" height="620" />
+              <span class="feature-row__badge"><i data-lucide="server" aria-hidden="true"></i> p95 under 180 ms</span>
+            </div>
+            <div class="feature-row__copy" data-reveal="left">
+              <span class="eyebrow">02 — API &amp; backend</span>
+              <h3>Backends that scale without surprises</h3>
+              <p>APIs, event pipelines and data models designed for the traffic you have now and the traffic you plan for. Documented, observable and boring in the best possible way.</p>
+              <ul class="check-list check-list--tick">
+                <li>Node.js, Go and Python services with clear boundaries</li>
+                <li>Postgres schemas, queues and idempotent payment flows</li>
+                <li>OpenAPI specs, contract tests and staging parity</li>
+              </ul>
+              <a class="link-arrow" href="#view-services" data-route="services">See backend services <i data-lucide="arrow-right" aria-hidden="true"></i></a>
+            </div>
+          </article>
+
+          <!-- Row 3 -->
+          <article class="feature-row">
+            <div class="feature-row__media" data-reveal="left">
+              <img src="https://picsum.photos/seed/kairo-mvp/900/620" alt="Rapid MVP prototyping with wireframes on a desk" loading="lazy" width="900" height="620" />
+              <span class="feature-row__badge"><i data-lucide="rocket" aria-hidden="true"></i> First release in 21 days</span>
+            </div>
+            <div class="feature-row__copy" data-reveal="right">
+              <span class="eyebrow">03 — MVP sprints</span>
+              <h3>Validate the idea before you burn the budget</h3>
+              <p>A focused four-week sprint that takes you from fuzzy brief to a working product in front of real users. Scope locked, daily demos, and a kill-or-commit decision at the end.</p>
+              <ul class="check-list check-list--tick">
+                <li>Two-week discovery and technical risk mapping</li>
+                <li>Production-grade prototype, not a throwaway demo</li>
+                <li>Investor- or board-ready delivery package</li>
+              </ul>
+              <a class="link-arrow" href="#view-pricing" data-route="pricing">See sprint pricing <i data-lucide="arrow-right" aria-hidden="true"></i></a>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- Process -->
+      <section class="section" aria-labelledby="process-title">
+        <div class="container">
+          <div class="section-head section-head--center">
+            <span class="eyebrow" data-reveal="up">How it works</span>
+            <h2 id="process-title" data-reveal="up" style="--d:80ms">A process built for predictability</h2>
+            <p data-reveal="up" style="--d:140ms">No black boxes, no surprise invoices. Four stages, each with a clear deliverable you can review.</p>
+          </div>
+          <div class="steps">
+            <div class="step" data-reveal="up" style="--d:60ms">
+              <h4>Discovery call</h4>
+              <p>Thirty minutes on your problem, your constraints and what "done" actually looks like. Free, and genuinely useful even if we never work together.</p>
+            </div>
+            <div class="step" data-reveal="up" style="--d:140ms">
+              <h4>Scoped proposal</h4>
+              <p>Fixed scope, fixed price, named deliverables and a delivery date. If something is out of scope, it is written down before we start.</p>
+            </div>
+            <div class="step" data-reveal="up" style="--d:220ms">
+              <h4>Build in the open</h4>
+              <p>A shared board, a staging URL and a short demo every week. You see progress as it happens, not in a final handover.</p>
+            </div>
+            <div class="step" data-reveal="up" style="--d:300ms">
+              <h4>Launch &amp; support</h4>
+              <p>Production deploy, documentation, and a 30-day support window included. After that, retainers or a clean handover — your call.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Testimonials -->
+      <section class="section section--alt" aria-labelledby="testimonials-title">
+        <div class="container">
+          <div class="section-head section-head--center">
+            <span class="eyebrow" data-reveal="up">Client words</span>
+            <h2 id="testimonials-title" data-reveal="up" style="--d:80ms">Teams that kept the lights on</h2>
+          </div>
+          <div class="grid grid-3">
+            <figure class="card card--hover quote-card" data-reveal="up" style="--d:60ms">
+              <div class="quote-card__stars" aria-label="Rated 5 out of 5">
+                <i data-lucide="star" aria-hidden="true"></i><i data-lucide="star" aria-hidden="true"></i><i data-lucide="star" aria-hidden="true"></i><i data-lucide="star" aria-hidden="true"></i><i data-lucide="star" aria-hidden="true"></i>
+              </div>
+              <blockquote>“We had two agencies quote this and neither could explain the architecture. Kairo walked us through trade-offs in plain language, then delivered two weeks early. We have worked together since.”</blockquote>
+              <figcaption class="quote-card__author">
+                <span class="quote-card__avatar" aria-hidden="true">MR</span>
+                <span><strong>Marta Rivera</strong><span>VP Product, Northwind</span></span>
+              </figcaption>
+            </figure>
+
+            <figure class="card card--hover quote-card" data-reveal="up" style="--d:140ms">
+              <div class="quote-card__stars" aria-label="Rated 5 out of 5">
+                <i data-lucide="star" aria-hidden="true"></i><i data-lucide="star" aria-hidden="true"></i><i data-lucide="star" aria-hidden="true"></i><i data-lucide="star" aria-hidden="true"></i><i data-lucide="star" aria-hidden="true"></i>
+              </div>
+              <blockquote>“The sprint paid for itself the week our pilot users started asking when it would be live. Scope was tight, quality was not, and the daily demo removed every worry I had about remote work.”</blockquote>
+              <figcaption class="quote-card__author">
+                <span class="quote-card__avatar" aria-hidden="true">DO</span>
+                <span><strong>Daniel Okafor</strong><span>Founder, Lumenly</span></span>
+              </figcaption>
+            </figure>
+
+            <figure class="card card--hover quote-card" data-reveal="up" style="--d:220ms">
+              <div class="quote-card__stars" aria-label="Rated 5 out of 5">
+                <i data-lucide="star" aria-hidden="true"></i><i data-lucide="star" aria-hidden="true"></i><i data-lucide="star" aria-hidden="true"></i><i data-lucide="star" aria-hidden="true"></i><i data-lucide="star" aria-hidden="true"></i>
+              </div>
+              <blockquote>“We came for a billing rebuild and ended up with documentation, tests and a roadmap our own engineers could follow. That handover quality is rarer than it should be.”</blockquote>
+              <figcaption class="quote-card__author">
+                <span class="quote-card__avatar" aria-hidden="true">SL</span>
+                <span><strong>Sofia Lindqvist</strong><span>CTO, Helix Data</span></span>
+              </figcaption>
+            </figure>
+          </div>
+        </div>
+      </section>
+
+      <!-- CTA band -->
+      <section class="section section--tight" aria-labelledby="cta-home-title">
+        <div class="container">
+          <div class="cta-band" data-reveal="scale">
+            <span class="eyebrow">Two slots open for Q4</span>
+            <h2 id="cta-home-title">Let's scope the smallest version worth shipping</h2>
+            <p>Send us the problem, not a specification. We will come back with an approach, a number and a date within two working days.</p>
+            <div class="cta-band__actions">
+              <a class="btn btn--light btn--lg" href="#view-contact" data-route="contact">Book an intro call <i data-lucide="arrow-right" aria-hidden="true"></i></a>
+              <a class="btn btn--ghost btn--lg" href="#view-pricing" data-route="pricing">View pricing</a>
+            </div>
+          </div>
+        </div>
+      </section>
+    </section>
+
+    <!-- ============================================================
+         PAGE 2 — SERVICES
+         ============================================================ -->
+    <section class="view" id="view-services" data-view="services" aria-labelledby="services-title">
+      <header class="page-head">
+        <div class="page-head__glow" aria-hidden="true"></div>
+        <div class="container">
+          <div class="page-head__inner">
+            <nav class="breadcrumbs" aria-label="Breadcrumb">
+              <a href="#view-home" data-route="home">Home</a>
+              <i data-lucide="chevron-right" aria-hidden="true"></i>
+              <span aria-current="page">Services</span>
+            </nav>
+            <span class="eyebrow" data-reveal="up">Capabilities</span>
+            <h1 id="services-title" data-reveal="up" style="--d:80ms">Everything a product team needs, from one accountable team</h1>
+            <p class="lead" data-reveal="up" style="--d:140ms">Strategy, design, engineering and the unglamorous work in between — done by people who have shipped before and will still be around after launch.</p>
+          </div>
+        </div>
+      </header>
+
+      <section class="section section--tight section--alt section--mesh" aria-labelledby="capabilities-title">
+        <div class="container">
+          <h2 class="sr-only" id="capabilities-title">Detailed capabilities</h2>
+
+          <!-- Capability 1 -->
+          <article class="feature-row">
+            <div class="feature-row__media" data-reveal="left">
+              <img src="https://picsum.photos/seed/kairo-design/900/620" alt="Design system components arranged on a white canvas" loading="lazy" width="900" height="620" />
+              <span class="feature-row__badge"><i data-lucide="palette" aria-hidden="true"></i> 180+ components</span>
+            </div>
+            <div class="feature-row__copy" data-reveal="right">
+              <span class="eyebrow">Design engineering</span>
+              <h3>Interfaces that look designed and behave engineered</h3>
+              <p>We build the design system first, then the screens. Every component ships with keyboard support, focus states, and dark and light themes — so your team can add features without fighting the codebase.</p>
+              <ul class="check-list check-list--tick">
+                <li>Component libraries with typed props and docs</li>
+                <li>Motion, micro-interactions and reduced-motion fallbacks</li>
+                <li>Token architecture that maps to Figma variables</li>
+              </ul>
+              <div class="feature-row__meta">
+                <div><strong>3–5 wks</strong><span>Typical build</span></div>
+                <div><strong>AA</strong><span>WCAG baseline</span></div>
+                <div><strong>100%</strong><span>Keyboard navigable</span></div>
+              </div>
+            </div>
+          </article>
+
+          <!-- Capability 2 (flipped) -->
+          <article class="feature-row feature-row--flip">
+            <div class="feature-row__media" data-reveal="right">
+              <img src="https://picsum.photos/seed/kairo-cloud/900/620" alt="Cloud infrastructure with deployment pipelines" loading="lazy" width="900" height="620" />
+              <span class="feature-row__badge"><i data-lucide="git-branch" aria-hidden="true"></i> 40+ deploys/month</span>
+            </div>
+            <div class="feature-row__copy" data-reveal="left">
+              <span class="eyebrow">Platform &amp; DevOps</span>
+              <h3>Deployment pipelines your team can run at 5pm on a Friday</h3>
+              <p>Environments, secrets, migrations and rollbacks — documented so that we are not a single point of failure. We automate the boring parts and explain the scary ones.</p>
+              <ul class="check-list check-list--tick">
+                <li>Zero-downtime migrations and staged rollouts</li>
+                <li>Observability: logs, traces, metrics and alerting</li>
+                <li>Cost reviews — most clients cut 20–35% of cloud spend</li>
+              </ul>
+              <div class="feature-row__meta">
+                <div><strong>&lt;10 min</strong><span>Deploy time</span></div>
+                <div><strong>99.9%</strong><span>Uptime target</span></div>
+                <div><strong>0</strong><span>Downtime rollbacks</span></div>
+              </div>
+            </div>
+          </article>
+
+          <!-- Capability 3 -->
+          <article class="feature-row">
+            <div class="feature-row__media" data-reveal="left">
+              <img src="https://picsum.photos/seed/kairo-security/900/620" alt="Security review checklist with encryption keys" loading="lazy" width="900" height="620" />
+              <span class="feature-row__badge"><i data-lucide="shield" aria-hidden="true"></i> Audit-ready</span>
+            </div>
+            <div class="feature-row__copy" data-reveal="right">
+              <span class="eyebrow">Security &amp; compliance</span>
+              <h3>Built to pass the security review</h3>
+              <p>Authentication, permissions, encryption and audit trails designed in from day one — not bolted on when enterprise buyers start asking questions.</p>
+              <ul class="check-list check-list--tick">
+                <li>SSO, OAuth, MFA and fine-grained permissions</li>
+                <li>GDPR-friendly data handling and retention policies</li>
+                <li>Third-party integration reviews (Stripe, Auth0, and more)</li>
+              </ul>
+              <div class="feature-row__meta">
+                <div><strong>SOC 2</strong><span>Process ready</span></div>
+                <div><strong>GDPR</strong><span>Data handling</span></div>
+                <div><strong>24h</strong><span>Support SLA</span></div>
+              </div>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- Tech stack -->
+      <section class="section" aria-labelledby="stack-title">
+        <div class="container">
+          <div class="section-head section-head--center">
+            <span class="eyebrow" data-reveal="up">Toolkit</span>
+            <h2 id="stack-title" data-reveal="up" style="--d:80ms">Boring tools, used exceptionally well</h2>
+            <p data-reveal="up" style="--d:140ms">We pick proven tools so your future hires already know them. No proprietary layers, no lock-in.</p>
+          </div>
+          <div class="grid grid-4">
+            <div class="card card--hover" data-reveal="up" style="--d:60ms">
+              <div class="card__icon"><i data-lucide="code-2" aria-hidden="true"></i></div>
+              <h4>TypeScript</h4>
+              <p>Strict mode everywhere. If it compiles, it probably works.</p>
+            </div>
+            <div class="card card--hover" data-reveal="up" style="--d:120ms">
+              <div class="card__icon"><i data-lucide="server" aria-hidden="true"></i></div>
+              <h4>Node &amp; Go</h4>
+              <p>Services that stay readable eighteen months later.</p>
+            </div>
+            <div class="card card--hover" data-reveal="up" style="--d:180ms">
+              <div class="card__icon"><i data-lucide="database" aria-hidden="true"></i></div>
+              <h4>Postgres</h4>
+              <p>Schemas that survive growth, migrations that never lock.</p>
+            </div>
+            <div class="card card--hover" data-reveal="up" style="--d:240ms">
+              <div class="card__icon"><i data-lucide="cloud" aria-hidden="true"></i></div>
+              <h4>AWS &amp; Fly.io</h4>
+              <p>Infrastructure sized to real traffic, not to projections.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Engagement models -->
+      <section class="section section--alt" aria-labelledby="engagement-title">
+        <div class="container">
+          <div class="section-head section-head--center">
+            <span class="eyebrow" data-reveal="up">Engagement</span>
+            <h2 id="engagement-title" data-reveal="up" style="--d:80ms">Three ways to work with us</h2>
+          </div>
+          <div class="grid grid-3">
+            <article class="card card--hover" data-reveal="up" style="--d:60ms">
+              <div class="card__icon"><i data-lucide="target" aria-hidden="true"></i></div>
+              <h3>Fixed project</h3>
+              <p>A defined outcome with a defined date. Best when the scope is clear and the result can be pointed at on a roadmap.</p>
+              <ul class="check-list check-list--tick">
+                <li>Milestone-based delivery</li>
+                <li>Fixed price, fixed scope</li>
+                <li>30-day support after launch</li>
+              </ul>
+            </article>
+            <article class="card card--hover" data-reveal="up" style="--d:140ms">
+              <div class="card__icon"><i data-lucide="refresh-cw" aria-hidden="true"></i></div>
+              <h3>Ongoing retainer</h3>
+              <p>A dedicated slice of the team each month, for products that need constant iteration rather than a one-off push.</p>
+              <ul class="check-list check-list--tick">
+                <li>Reserved capacity each month</li>
+                <li>Roadmap support and code reviews</li>
+                <li>Pause or resume any time</li>
+              </ul>
+            </article>
+            <article class="card card--hover" data-reveal="up" style="--d:220ms">
+              <div class="card__icon"><i data-lucide="users" aria-hidden="true"></i></div>
+              <h3>Team extension</h3>
+              <p>We embed with your in-house engineers, raise the bar on review standards and leave the codebase better documented.</p>
+              <ul class="check-list check-list--tick">
+                <li>Senior-only engineers</li>
+                <li>Shared tooling and standards</li>
+                <li>Knowledge transfer as standard</li>
+              </ul>
+            </article>
+          </div>
+          <div class="center" style="margin-top:30px" data-reveal="up">
+            <a class="btn btn--primary" href="#view-pricing" data-route="pricing">Compare pricing <i data-lucide="arrow-right" aria-hidden="true"></i></a>
+          </div>
+        </div>
+      </section>
+    </section>
+
+    <!-- ============================================================
+         PAGE 3 — PRICING
+         ============================================================ -->
+    <section class="view" id="view-pricing" data-view="pricing" aria-labelledby="pricing-title">
+      <header class="page-head page-head--center">
+        <div class="page-head__glow" aria-hidden="true"></div>
+        <div class="container">
+          <div class="page-head__inner">
+            <nav class="breadcrumbs" aria-label="Breadcrumb" style="justify-content:center">
+              <a href="#view-home" data-route="home">Home</a>
+              <i data-lucide="chevron-right" aria-hidden="true"></i>
+              <span aria-current="page">Pricing</span>
+            </nav>
+            <span class="eyebrow" data-reveal="up">Pricing</span>
+            <h1 id="pricing-title" data-reveal="up" style="--d:80ms">Transparent numbers, no surprise line items</h1>
+            <p class="lead" data-reveal="up" style="--d:140ms;margin-inline:auto">Every engagement starts with a written proposal: scope, deliverables, date and a fixed price. If it changes, you approve it in writing before any work starts.</p>
+          </div>
+        </div>
+      </header>
+
+      <section class="section section--tight" aria-labelledby="plans-title">
+        <div class="container">
+          <h2 class="sr-only" id="plans-title">Pricing plans</h2>
+
+          <!-- Billing toggle -->
+          <div class="center" data-reveal="up">
+            <div class="pricing-toggle" role="group" aria-label="Pricing model">
+              <button type="button" id="toggleProject" aria-pressed="true">Project fee</button>
+              <button type="button" id="toggleRetainer" aria-pressed="false">Monthly retainer <small>−15%</small></button>
+            </div>
+          </div>
+
+          <div class="grid grid-3">
+            <!-- Plan 1 -->
+            <article class="price-card" data-reveal="up" style="--d:60ms">
+              <h3>Sprint</h3>
+              <p class="price-card__desc">A four-week sprint to validate an idea with a production-grade build.</p>
+              <div class="price-card__price">
+                <span class="price-card__amount" data-price-project="$12,400" data-price-retainer="$9,800">$12,400</span>
+                <span class="price-card__period" data-period-project="one-off" data-period-retainer="/ month">one-off</span>
+              </div>
+              <p class="price-card__note" data-note-project="Fixed scope · 4 weeks" data-note-retainer="Monthly capacity · 4-week blocks">Fixed scope · 4 weeks</p>
+              <a class="btn btn--ghost btn--block" href="#view-contact" data-route="contact">Start a sprint</a>
+              <ul class="check-list check-list--tick">
+                <li>Discovery workshop and technical risk map</li>
+                <li>Production-ready MVP with auth and billing</li>
+                <li>Deployment pipeline and monitoring</li>
+                <li>Two rounds of revisions</li>
+                <li>30-day post-launch support</li>
+              </ul>
+            </article>
+
+            <!-- Plan 2 (featured) -->
+            <article class="price-card price-card--featured" data-reveal="up" style="--d:140ms">
+              <span class="price-card__tag">Most popular</span>
+              <h3>Project</h3>
+              <p class="price-card__desc">Full product build — platform, API and launch — with a senior team of three.</p>
+              <div class="price-card__price">
+                <span class="price-card__amount" data-price-project="$38,000" data-price-retainer="$30,200">$38,000</span>
+                <span class="price-card__period" data-period-project="one-off" data-period-retainer="/ month">one-off</span>
+              </div>
+              <p class="price-card__note" data-note-project="Fixed scope · 8–12 weeks" data-note-retainer="Rolling · cancel monthly">Fixed scope · 8–12 weeks</p>
+              <a class="btn btn--light btn--block" href="#view-contact" data-route="contact">Scope a project</a>
+              <ul class="check-list check-list--tick">
+                <li>Everything in Sprint, plus:</li>
+                <li>Multi-service backend and API design</li>
+                <li>Design system and component library</li>
+                <li>CI/CD, preview environments and analytics</li>
+                <li>Weekly demos and a dedicated Slack channel</li>
+                <li>60-day post-launch support</li>
+              </ul>
+            </article>
+
+            <!-- Plan 3 -->
+            <article class="price-card" data-reveal="up" style="--d:220ms">
+              <h3>Retainer</h3>
+              <p class="price-card__desc">Reserved monthly capacity for teams shipping continuously.</p>
+              <div class="price-card__price">
+                <span class="price-card__amount" data-price-project="$9,800" data-price-retainer="$7,800">$9,800</span>
+                <span class="price-card__period" data-period-project="one-off" data-period-retainer="/ month">one-off</span>
+              </div>
+              <p class="price-card__note" data-note-project="One month of dedicated capacity" data-note-retainer="Monthly · pause any time">One month of dedicated capacity</p>
+              <a class="btn btn--ghost btn--block" href="#view-contact" data-route="contact">Book capacity</a>
+              <ul class="check-list check-list--tick">
+                <li>One senior engineer, 120 hours a month</li>
+                <li>Roadmap planning and prioritisation</li>
+                <li>Code review and architecture guidance</li>
+                <li>Shared board, weekly reports</li>
+                <li>Pause or resume with 30 days' notice</li>
+              </ul>
+            </article>
+          </div>
+
+          <p class="form-note center" style="margin-top:22px" data-reveal="up">
+            All figures exclude VAT and third-party costs (hosting, third-party APIs, paid tooling).
+            Payment in three milestones — 40% to start, 40% at mid-point, 20% on launch.
+          </p>
+        </div>
+      </section>
+
+      <!-- Comparison table -->
+      <section class="section section--alt" aria-labelledby="compare-title">
+        <div class="container">
+          <div class="section-head">
+            <span class="eyebrow" data-reveal="up">Compare</span>
+            <h2 id="compare-title" data-reveal="up" style="--d:80ms">What is included, line by line</h2>
+          </div>
+          <div class="table-wrap" data-reveal="up">
+            <table class="compare">
+              <caption class="sr-only">Feature comparison across the Sprint, Project and Retainer plans</caption>
+              <thead>
+                <tr>
+                  <th scope="col">Feature</th>
+                  <th scope="col">Sprint</th>
+                  <th scope="col">Project</th>
+                  <th scope="col">Retainer</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td>Strategy &amp; technical discovery</td><td><i data-lucide="check" aria-label="Included"></i></td><td><i data-lucide="check" aria-label="Included"></i></td><td><i data-lucide="check" aria-label="Included"></i></td></tr>
+                <tr><td>Production deployment</td><td><i data-lucide="check" aria-label="Included"></i></td><td><i data-lucide="check" aria-label="Included"></i></td><td><i data-lucide="check" aria-label="Included"></i></td></tr>
+                <tr><td>Design system &amp; component library</td><td><span class="dash">—</span></td><td><i data-lucide="check" aria-label="Included"></i></td><td><i data-lucide="check" aria-label="Included"></i></td></tr>
+                <tr><td>Custom API &amp; backend services</td><td><span class="dash">—</span></td><td><i data-lucide="check" aria-label="Included"></i></td><td><i data-lucide="check" aria-label="Included"></i></td></tr>
+                <tr><td>Accessibility audit (WCAG 2.2 AA)</td><td><span class="dash">—</span></td><td><i data-lucide="check" aria-label="Included"></i></td><td><i data-lucide="check" aria-label="Included"></i></td></tr>
+                <tr><td>Performance &amp; SEO hardening</td><td>Basic</td><td>Full</td><td>Full</td></tr>
+                <tr><td>Weekly live demo</td><td><span class="dash">—</span></td><td><i data-lucide="check" aria-label="Included"></i></td><td><i data-lucide="check" aria-label="Included"></i></td></tr>
+                <tr><td>Post-launch support window</td><td>30 days</td><td>60 days</td><td>Ongoing</td></tr>
+                <tr><td>Priority response (24h)</td><td><span class="dash">—</span></td><td><i data-lucide="check" aria-label="Included"></i></td><td><i data-lucide="check" aria-label="Included"></i></td></tr>
+                <tr><td>Dedicated Slack channel</td><td><span class="dash">—</span></td><td><i data-lucide="check" aria-label="Included"></i></td><td><i data-lucide="check" aria-label="Included"></i></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- FAQ accordion -->
+      <section class="section" aria-labelledby="faq-title">
+        <div class="container">
+          <div class="section-head section-head--center">
+            <span class="eyebrow" data-reveal="up">FAQ</span>
+            <h2 id="faq-title" data-reveal="up" style="--d:80ms">Questions worth asking before you sign</h2>
+          </div>
+
+          <div class="faq" id="faqPricing">
+            <!-- Each item: button (aria-expanded) + collapsible panel -->
+            <div class="faq__item" data-reveal="up" style="--d:40ms">
+              <h3 style="margin:0"><button class="faq__q" type="button" aria-expanded="false" aria-controls="faq-p1" id="faq-q1">
+                How is the fixed price actually calculated?
+                <span class="faq__icon" aria-hidden="true"><i data-lucide="chevron-down"></i></span>
+              </button></h3>
+              <div class="faq__a" id="faq-p1" role="region" aria-labelledby="faq-q1">
+                <div class="faq__a-inner"><p>We break the work into deliverables — not hours — then price each one against the team composition and the risk we carry. You see the full breakdown in the proposal, including which parts of the scope are assumptions. If discovery reveals something we did not anticipate, you approve a written change order before any work starts.</p></div>
+              </div>
+            </div>
+
+            <div class="faq__item" data-reveal="up" style="--d:90ms">
+              <h3 style="margin:0"><button class="faq__q" type="button" aria-expanded="false" aria-controls="faq-p2" id="faq-q2">
+                What happens if the scope needs to change?
+                <span class="faq__icon" aria-hidden="true"><i data-lucide="chevron-down"></i></span>
+              </button></h3>
+              <div class="faq__a" id="faq-p2" role="region" aria-labelledby="faq-q2">
+                <div class="faq__a-inner"><p>Nothing changes without your written approval. We price the change, show the impact on the timeline, and you decide whether it is worth it. No surprise line items on the final invoice — ever.</p></div>
+              </div>
+            </div>
+
+            <div class="faq__item" data-reveal="up" style="--d:140ms">
+              <h3 style="margin:0"><button class="faq__q" type="button" aria-expanded="false" aria-controls="faq-p3" id="faq-q3">
+                Do you work with in-house teams?
+                <span class="faq__icon" aria-hidden="true"><i data-lucide="chevron-down"></i></span>
+              </button></h3>
+              <div class="faq__a" id="faq-p3" role="region" aria-labelledby="faq-q3">
+                <div class="faq__a-inner"><p>About half our work is alongside in-house engineers. We align to your tooling, your review process and your definition of done, and we deliberately leave documented knowledge behind so your team is stronger when the engagement ends.</p></div>
+              </div>
+            </div>
+
+            <div class="faq__item" data-reveal="up" style="--d:190ms">
+              <h3 style="margin:0"><button class="faq__q" type="button" aria-expanded="false" aria-controls="faq-p4" id="faq-q4">
+                Who owns the code and intellectual property?
+                <span class="faq__icon" aria-hidden="true"><i data-lucide="chevron-down"></i></span>
+              </button></h3>
+              <div class="faq__a" id="faq-p4" role="region" aria-labelledby="faq-q4">
+                <div class="faq__a-inner"><p>You do — completely, from the first commit. Repositories live in your organisation, the NDA and IP assignment are signed before we start, and we hand over full history, documentation and infrastructure configuration at launch.</p></div>
+              </div>
+            </div>
+
+            <div class="faq__item" data-reveal="up" style="--d:240ms">
+              <h3 style="margin:0"><button class="faq__q" type="button" aria-expanded="false" aria-controls="faq-p5" id="faq-q5">
+                What if the project does not work out?
+                <span class="faq__icon" aria-hidden="true"><i data-lucide="chevron-down"></i></span>
+              </button></h3>
+              <div class="faq__a" id="faq-p5" role="region" aria-labelledby="faq-q5">
+                <div class="faq__a-inner"><p>Milestone-based payment means you can end an engagement between milestones. Anything already paid for and delivered is yours to keep, and we hand over work in progress in a working state rather than a half-finished branch.</p></div>
+              </div>
+            </div>
+
+            <div class="faq__item" data-reveal="up" style="--d:290ms">
+              <h3 style="margin:0"><button class="faq__q" type="button" aria-expanded="false" aria-controls="faq-p6" id="faq-q6">
+                How quickly can you start?
+                <span class="faq__icon" aria-hidden="true"><i data-lucide="chevron-down"></i></span>
+              </button></h3>
+              <div class="faq__a" id="faq-p6" role="region" aria-labelledby="faq-q6">
+                <div class="faq__a-inner"><p>Discovery usually starts within a week of the first call, and most fixed projects begin two to three weeks later. If your date is tighter, say so on the call and we will tell you honestly whether it is realistic.</p></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </section>
+
+    <!-- ============================================================
+         PAGE 4 — SHOWCASE / WORK
+         ============================================================ -->
+    <section class="view" id="view-showcase" data-view="showcase" aria-labelledby="showcase-title">
+      <header class="page-head page-head--center">
+        <div class="page-head__glow" aria-hidden="true"></div>
+        <div class="container">
+          <div class="page-head__inner">
+            <nav class="breadcrumbs" aria-label="Breadcrumb" style="justify-content:center">
+              <a href="#view-home" data-route="home">Home</a>
+              <i data-lucide="chevron-right" aria-hidden="true"></i>
+              <span aria-current="page">Work</span>
+            </nav>
+            <span class="eyebrow" data-reveal="up">Selected work</span>
+            <h1 id="showcase-title" data-reveal="up" style="--d:80ms">Products we are proud to have shipped</h1>
+            <p class="lead" data-reveal="up" style="--d:140ms">A cross-section of recent engagements. Click any project to open the gallery and see what the work looked like.</p>
+          </div>
+        </div>
+      </header>
+
+      <section class="section section--tight" aria-labelledby="gallery-title">
+        <div class="container">
+          <h2 class="sr-only" id="gallery-title">Project gallery</h2>
+
+          <!-- Category filters -->
+          <div class="filters" role="group" aria-label="Filter projects by category" data-reveal="up">
+            <button class="filter-btn" type="button" data-filter="all" aria-pressed="true">All work</button>
+            <button class="filter-btn" type="button" data-filter="product" aria-pressed="false">Product</button>
+            <button class="filter-btn" type="button" data-filter="platform" aria-pressed="false">Platform</button>
+            <button class="filter-btn" type="button" data-filter="brand" aria-pressed="false">Brand &amp; design</button>
+          </div>
+
+          <!-- Gallery grid -->
+          <div class="gallery" id="gallery">
+            <button class="gallery__item" type="button" data-category="product" data-index="0"
+                    data-title="Atlas Billing" data-meta="Fintech dashboard · 2024" data-img="https://picsum.photos/seed/kairo-atlas/1400/1000">
+              <span class="gallery__tag">Product</span>
+              <img src="https://picsum.photos/seed/kairo-atlas/800/600" alt="Atlas Billing dashboard screen" loading="lazy" width="800" height="600" />
+              <span class="gallery__overlay"><strong>Atlas Billing</strong><span>Fintech dashboard · 2024</span></span>
+            </button>
+
+            <button class="gallery__item" type="button" data-category="platform" data-index="1"
+                    data-title="Vertex Platform" data-meta="Cloud migration · 2024" data-img="https://picsum.photos/seed/kairo-vertex/1400/1000">
+              <span class="gallery__tag">Platform</span>
+              <img src="https://picsum.photos/seed/kairo-vertex/800/600" alt="Vertex Platform architecture diagram" loading="lazy" width="800" height="600" />
+              <span class="gallery__overlay"><strong>Vertex Platform</strong><span>Cloud migration · 2024</span></span>
+            </button>
+
+            <button class="gallery__item" type="button" data-category="brand" data-index="2"
+                    data-title="Lumenly Identity" data-meta="Design system · 2023" data-img="https://picsum.photos/seed/kairo-lumenly/1400/1000">
+              <span class="gallery__tag">Design</span>
+              <img src="https://picsum.photos/seed/kairo-lumenly/800/600" alt="Lumenly brand identity board" loading="lazy" width="800" height="600" />
+              <span class="gallery__overlay"><strong>Lumenly Identity</strong><span>Design system · 2023</span></span>
+            </button>
+
+            <button class="gallery__item" type="button" data-category="product" data-index="3"
+                    data-title="Quanta Analytics" data-meta="Data product · 2024" data-img="https://picsum.photos/seed/kairo-quanta/1400/1000">
+              <span class="gallery__tag">Product</span>
+              <img src="https://picsum.photos/seed/kairo-quanta/800/600" alt="Quanta analytics workspace" loading="lazy" width="800" height="600" />
+              <span class="gallery__overlay"><strong>Quanta Analytics</strong><span>Data product · 2024</span></span>
+            </button>
+
+            <button class="gallery__item" type="button" data-category="platform" data-index="4"
+                    data-title="Helix Data Mesh" data-meta="API platform · 2023" data-img="https://picsum.photos/seed/kairo-helix/1400/1000">
+              <span class="gallery__tag">Platform</span>
+              <img src="https://picsum.photos/seed/kairo-helix/800/600" alt="Helix data pipeline visualisation" loading="lazy" width="800" height="600" />
+              <span class="gallery__overlay"><strong>Helix Data Mesh</strong><span>API platform · 2023</span></span>
+            </button>
+
+            <button class="gallery__item" type="button" data-category="brand" data-index="5"
+                    data-title="Orbitflow Onboarding" data-meta="Growth product · 2023" data-img="https://picsum.photos/seed/kairo-orbitflow/1400/1000">
+              <span class="gallery__tag">Design</span>
+              <img src="https://picsum.photos/seed/kairo-orbitflow/800/600" alt="Orbitflow onboarding flow mockups" loading="lazy" width="800" height="600" />
+              <span class="gallery__overlay"><strong>Orbitflow Onboarding</strong><span>Growth product · 2023</span></span>
+            </button>
+
+            <button class="gallery__item" type="button" data-category="product" data-index="6"
+                    data-title="Sentinel SOC Hub" data-meta="Security console · 2024" data-img="https://picsum.photos/seed/kairo-sentinel/1400/1000">
+              <span class="gallery__tag">Product</span>
+              <img src="https://picsum.photos/seed/kairo-sentinel/800/600" alt="Sentinel security operations console" loading="lazy" width="800" height="600" />
+              <span class="gallery__overlay"><strong>Sentinel SOC Hub</strong><span>Security console · 2024</span></span>
+            </button>
+
+            <button class="gallery__item" type="button" data-category="platform" data-index="7"
+                    data-title="Meridian Logistics" data-meta="Realtime tracking · 2022" data-img="https://picsum.photos/seed/kairo-meridian/1400/1000">
+              <span class="gallery__tag">Platform</span>
+              <img src="https://picsum.photos/seed/kairo-meridian/800/600" alt="Meridian logistics tracking map" loading="lazy" width="800" height="600" />
+              <span class="gallery__overlay"><strong>Meridian Logistics</strong><span>Realtime tracking · 2022</span></span>
+            </button>
+
+            <button class="gallery__item" type="button" data-category="brand" data-index="8"
+                    data-title="Northwind Store" data-meta="Commerce front-end · 2022" data-img="https://picsum.photos/seed/kairo-northwind/1400/1000">
+              <span class="gallery__tag">Design</span>
+              <img src="https://picsum.photos/seed/kairo-northwind/800/600" alt="Northwind storefront interface" loading="lazy" width="800" height="600" />
+              <span class="gallery__overlay"><strong>Northwind Store</strong><span>Commerce front-end · 2022</span></span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Case studies -->
+      <section class="section section--alt" aria-labelledby="cases-title">
+        <div class="container">
+          <div class="section-head">
+            <span class="eyebrow" data-reveal="up">Case studies</span>
+            <h2 id="cases-title" data-reveal="up" style="--d:80ms">Outcomes, not just output</h2>
+          </div>
+          <div class="grid grid-3">
+            <article class="card card--hover case-card" data-reveal="up" style="--d:60ms">
+              <div class="case-card__img"><img src="https://picsum.photos/seed/kairo-case1/800/500" alt="Atlas Billing case study" loading="lazy" width="800" height="500" /></div>
+              <h3>Atlas Billing</h3>
+              <p>Rebuilt a legacy billing engine mid-flight, then shipped usage-based pricing without pausing customer invoicing for a single day.</p>
+              <div class="case-card__kpis">
+                <div><strong>−38%</strong><span>Support tickets</span></div>
+                <div><strong>11 wks</strong><span>End to end</span></div>
+              </div>
+            </article>
+            <article class="card card--hover case-card" data-reveal="up" style="--d:140ms">
+              <div class="case-card__img"><img src="https://picsum.photos/seed/kairo-case2/800/500" alt="Vertex Platform case study" loading="lazy" width="800" height="500" /></div>
+              <h3>Vertex Platform</h3>
+              <p>Migrated a monolith to nine containerised services with zero downtime, cutting infrastructure spend by a third in the process.</p>
+              <div class="case-card__kpis">
+                <div><strong>−34%</strong><span>Cloud spend</span></div>
+                <div><strong>0 min</strong><span>Downtime</span></div>
+              </div>
+            </article>
+            <article class="card card--hover case-card" data-reveal="up" style="--d:220ms">
+              <div class="case-card__img"><img src="https://picsum.photos/seed/kairo-case3/800/500" alt="Lumenly case study" loading="lazy" width="800" height="500" /></div>
+              <h3>Lumenly</h3>
+              <p>Took a rough prototype to a design system and production release in four weeks — the sprint that unlocked their seed round.</p>
+              <div class="case-card__kpis">
+                <div><strong>21 d</strong><span>To launch</span></div>
+                <div><strong>4.9/5</strong><span>Beta rating</span></div>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+    </section>
+
+    <!-- ============================================================
+         PAGE 5 — CONTACT
+         ============================================================ -->
+    <section class="view" id="view-contact" data-view="contact" aria-labelledby="contact-title">
+      <header class="page-head page-head--center">
+        <div class="page-head__glow" aria-hidden="true"></div>
+        <div class="container">
+          <div class="page-head__inner">
+            <nav class="breadcrumbs" aria-label="Breadcrumb" style="justify-content:center">
+              <a href="#view-home" data-route="home">Home</a>
+              <i data-lucide="chevron-right" aria-hidden="true"></i>
+              <span aria-current="page">Contact</span>
+            </nav>
+            <span class="eyebrow" data-reveal="up">Get in touch</span>
+            <h1 id="contact-title" data-reveal="up" style="--d:80ms">Tell us what you are trying to ship</h1>
+            <p class="lead" data-reveal="up" style="--d:140ms">A few honest details are enough. You will get a real reply from a senior engineer — usually within one working day.</p>
+          </div>
+        </div>
+      </header>
+
+      <section class="section section--tight" aria-labelledby="form-title">
+        <div class="container">
+          <div class="grid grid--split" id="contactGrid">
+            <!-- Contact form -->
+            <div class="card" data-reveal="left" style="padding:clamp(22px,3vw,34px)">
+              <h2 id="form-title" style="font-size:1.35rem">Project enquiry</h2>
+              <p class="muted" style="font-size:.94rem">Fields marked <span aria-hidden="true" style="color:#f87171">*</span> are required.</p>
+
+              <form id="contactForm" novalidate>
+                <div class="form-grid">
+                  <div class="field">
+                    <label for="cName">Full name <span class="req" aria-hidden="true">*</span></label>
+                    <input type="text" id="cName" name="name" placeholder="Jordan Ellis" autocomplete="name" required
+                           aria-describedby="errName" />
+                    <span class="field__error" id="errName" role="alert"><i data-lucide="circle-alert" aria-hidden="true"></i> Please tell us your name.</span>
+                  </div>
+
+                  <div class="field">
+                    <label for="cEmail">Work email <span class="req" aria-hidden="true">*</span></label>
+                    <input type="email" id="cEmail" name="email" placeholder="jordan@company.com" autocomplete="email" required
+                           aria-describedby="errEmail" />
+                    <span class="field__error" id="errEmail" role="alert"><i data-lucide="circle-alert" aria-hidden="true"></i> Enter a valid email address.</span>
+                  </div>
+
+                  <div class="field">
+                    <label for="cCompany">Company</label>
+                    <input type="text" id="cCompany" name="company" placeholder="Northwind" autocomplete="organization" />
+                  </div>
+
+                  <div class="field">
+                    <label for="cBudget">Budget range <span class="req" aria-hidden="true">*</span></label>
+                    <select id="cBudget" name="budget" required aria-describedby="errBudget">
+                      <option value="">Select a range</option>
+                      <option value="sprint">Under $15k — Sprint</option>
+                      <option value="project">$15k – $50k — Project</option>
+                      <option value="platform">$50k – $120k — Platform</option>
+                      <option value="retainer">$8k+ / month — Retainer</option>
+                      <option value="unsure">Not sure yet</option>
+                    </select>
+                    <span class="field__error" id="errBudget" role="alert"><i data-lucide="circle-alert" aria-hidden="true"></i> Choose a budget range.</span>
+                  </div>
+
+                  <div class="field field--full">
+                    <label for="cTimeline">Ideal start date</label>
+                    <select id="cTimeline" name="timeline">
+                      <option value="asap">As soon as possible</option>
+                      <option value="1-2">Within 1–2 months</option>
+                      <option value="3-6">In 3–6 months</option>
+                      <option value="exploring">Just exploring</option>
+                    </select>
+                  </div>
+
+                  <div class="field field--full">
+                    <label for="cMessage">What are you building? <span class="req" aria-hidden="true">*</span></label>
+                    <textarea id="cMessage" name="message" placeholder="We run a logistics platform on a legacy stack and need a rebuilt tracking experience for our customers…" required
+                              aria-describedby="errMessage errMessageHint"></textarea>
+                    <span class="field__error" id="errMessage" role="alert"><i data-lucide="circle-alert" aria-hidden="true"></i> Add a few details (20 characters minimum).</span>
+                    <span class="form-note" id="errMessageHint">The more context you give, the more useful our first reply will be.</span>
+                  </div>
+
+                  <div class="field field--full">
+                    <label class="checkbox" for="cConsent">
+                      <input type="checkbox" id="cConsent" name="consent" required aria-describedby="errConsent" />
+                      <span>I agree to Kairo storing these details in order to respond to my enquiry. <span class="req" aria-hidden="true">*</span></span>
+                    </label>
+                    <span class="field__error" id="errConsent" role="alert"><i data-lucide="circle-alert" aria-hidden="true"></i> We need your consent to reply.</span>
+                  </div>
+                </div>
+
+                <div style="display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin-top:22px">
+                  <button class="btn btn--primary" type="submit">
+                    Send enquiry <i data-lucide="send" aria-hidden="true"></i>
+                  </button>
+                  <span class="form-note">Replies within one working day · NDA on request</span>
+                </div>
+
+                <!-- Live region announces validation / success messages -->
+                <div class="form-status" id="contactStatus" role="status" aria-live="polite"></div>
+              </form>
+            </div>
+
+            <!-- Contact details -->
+            <aside class="grid" style="gap:16px;align-content:start" data-reveal="right">
+              <div class="card" style="padding:22px">
+                <h3 style="font-size:1.05rem">Talk to us directly</h3>
+                <div class="info-list">
+                  <div class="info-item">
+                    <span class="info-item__icon"><i data-lucide="mail" aria-hidden="true"></i></span>
+                    <span><strong>Email</strong><a href="mailto:hello@kairo.studio">hello@kairo.studio</a></span>
+                  </div>
+                  <div class="info-item">
+                    <span class="info-item__icon"><i data-lucide="phone" aria-hidden="true"></i></span>
+                    <span><strong>Phone</strong><a href="tel:+14155550182">+1 (415) 555-0182</a></span>
+                  </div>
+                  <div class="info-item">
+                    <span class="info-item__icon"><i data-lucide="map-pin" aria-hidden="true"></i></span>
+                    <span><strong>Based in</strong><span>Lisbon · working with teams in EU &amp; US</span></span>
+                  </div>
+                  <div class="info-item">
+                    <span class="info-item__icon"><i data-lucide="clock" aria-hidden="true"></i></span>
+                    <span><strong>Availability</strong><span>Two project slots open for Q4</span></span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="card" style="padding:22px">
+                <h3 style="font-size:1.05rem">What happens next</h3>
+                <ul class="check-list check-list--tick" style="margin:0">
+                  <li>We read the enquiry and check it against current capacity.</li>
+                  <li>A senior engineer replies — not an account manager.</li>
+                  <li>We suggest a 30-minute call to understand the problem.</li>
+                  <li>You receive a written proposal with scope, price and date.</li>
+                </ul>
+              </div>
+
+              <div class="card" style="padding:22px;background:linear-gradient(150deg,rgba(0,119,182,.16),rgba(2,62,138,.1))">
+                <h3 style="font-size:1.05rem">Prefer email?</h3>
+                <p style="font-size:.9rem;margin-bottom:14px">Send the context in one message — links, screenshots and rough notes are welcome.</p>
+                <a class="btn btn--ghost btn--sm" href="mailto:hello@kairo.studio">
+                  <i data-lucide="mail" aria-hidden="true"></i> hello@kairo.studio
+                </a>
+              </div>
+            </aside>
+          </div>
+        </div>
+      </section>
+
+      <!-- Newsletter -->
+      <section class="section section--tight section--alt" aria-labelledby="newsletter-title">
+        <div class="container">
+          <div class="newsletter" data-reveal="up">
+            <div>
+              <span class="eyebrow">Tech notes</span>
+              <h2 id="newsletter-title" style="font-size:clamp(1.5rem,3vw,2.1rem)">One useful email a month. Engineering only.</h2>
+              <p style="margin-bottom:0">Short write-ups on shipping, pricing decisions and the trade-offs behind them. No growth hacks, no drip sequences — unsubscribe in one click.</p>
+            </div>
+            <div>
+              <form class="newsletter__form" id="newsletterForm" novalidate>
+                <div class="field">
+                  <label class="sr-only" for="nEmail">Email address</label>
+                  <input type="email" id="nEmail" name="email" placeholder="you@company.com" autocomplete="email" required
+                         aria-describedby="errNEmail" />
+                  <span class="field__error" id="errNEmail" role="alert"><i data-lucide="circle-alert" aria-hidden="true"></i> Enter a valid email address.</span>
+                </div>
+                <button class="btn btn--primary" type="submit">Subscribe <i data-lucide="arrow-right" aria-hidden="true"></i></button>
+                <div class="form-status" id="newsletterStatus" role="status" aria-live="polite" style="width:100%"></div>
+              </form>
+              <p class="form-note" style="margin-top:12px">Joined by 4,200+ engineers and product folks. No spam.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Quick FAQ -->
+      <section class="section section--tight" aria-labelledby="contact-faq-title">
+        <div class="container">
+          <div class="section-head section-head--center">
+            <span class="eyebrow" data-reveal="up">Before you write</span>
+            <h2 id="contact-faq-title" data-reveal="up" style="--d:80ms">Quick answers</h2>
+          </div>
+          <div class="faq" id="faqContact">
+            <div class="faq__item" data-reveal="up" style="--d:40ms">
+              <h3 style="margin:0"><button class="faq__q" type="button" aria-expanded="false" aria-controls="cf-p1" id="cf-q1">
+                Do you take on very early-stage ideas?
+                <span class="faq__icon" aria-hidden="true"><i data-lucide="chevron-down"></i></span>
+              </button></h3>
+              <div class="faq__a" id="cf-p1" role="region" aria-labelledby="cf-q1">
+                <div class="faq__a-inner"><p>Yes — our Sprint engagement exists exactly for that. We will help you sharpen the riskiest assumptions first, and if we honestly think the idea is not ready to be built, we will tell you that before taking your money.</p></div>
+              </div>
+            </div>
+            <div class="faq__item" data-reveal="up" style="--d:90ms">
+              <h3 style="margin:0"><button class="faq__q" type="button" aria-expanded="false" aria-controls="cf-p2" id="cf-q2">
+                Can you sign our NDA before the first call?
+                <span class="faq__icon" aria-hidden="true"><i data-lucide="chevron-down"></i></span>
+              </button></h3>
+              <div class="faq__a" id="cf-p2" role="region" aria-labelledby="cf-q2">
+                <div class="faq__a-inner"><p>Absolutely. We use your standard mutual NDA without redlines, or send ours if you prefer. Just attach it to your email and we will sign within a day.</p></div>
+              </div>
+            </div>
+            <div class="faq__item" data-reveal="up" style="--d:140ms">
+              <h3 style="margin:0"><button class="faq__q" type="button" aria-expanded="false" aria-controls="cf-p3" id="cf-q3">
+                Do you work with clients in other time zones?
+                <span class="faq__icon" aria-hidden="true"><i data-lucide="chevron-down"></i></span>
+              </button></h3>
+              <div class="faq__a" id="cf-p3" role="region" aria-labelledby="cf-q3">
+                <div class="faq__a-inner"><p>Regularly. We keep four fixed overlap hours with the US east coast and communicate asynchronously by default, so nobody has to sit in a late call.</p></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </section>
+  </main>
+
+  <!-- ==================================================================
+       FOOTER — always visible in the document flow
+       ================================================================== -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer__grid">
+        <div class="footer__col footer__about">
+          <a class="brand" href="#view-home" data-route="home">
+            <span class="brand__mark" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M5 3v18M5 12l14-9M5 12l14 9"/>
+              </svg>
+            </span>
+            <span>Kairo</span>
+            <span class="brand__tag">Tech</span>
+          </a>
+          <p>An independent engineering studio for teams who need momentum — senior-only talent, fixed scope, and code you actually own.</p>
+          <div class="footer__social">
+            <a class="icon-btn" href="#" aria-label="Kairo on GitHub"><i data-lucide="code-2" aria-hidden="true"></i></a>
+            <a class="icon-btn" href="#" aria-label="Kairo on LinkedIn"><i data-lucide="globe" aria-hidden="true"></i></a>
+            <a class="icon-btn" href="#" aria-label="Kairo newsletter"><i data-lucide="rss" aria-hidden="true"></i></a>
+            <a class="icon-btn" href="mailto:hello@kairo.studio" aria-label="Email Kairo"><i data-lucide="mail" aria-hidden="true"></i></a>
+          </div>
+        </div>
+
+        <div class="footer__col">
+          <h4>Company</h4>
+          <ul>
+            <li><a href="#view-home" data-route="home">Home</a></li>
+            <li><a href="#view-services" data-route="services">Services</a></li>
+            <li><a href="#view-showcase" data-route="showcase">Work</a></li>
+            <li><a href="#view-contact" data-route="contact">Contact</a></li>
+          </ul>
+        </div>
+
+        <div class="footer__col">
+          <h4>Services</h4>
+          <ul>
+            <li><a href="#view-services" data-route="services">Product engineering</a></li>
+            <li><a href="#view-services" data-route="services">API &amp; backend</a></li>
+            <li><a href="#view-services" data-route="services">MVP sprints</a></li>
+            <li><a href="#view-services" data-route="services">Team extension</a></li>
+          </ul>
+        </div>
+
+        <div class="footer__col">
+          <h4>Resources</h4>
+          <ul>
+            <li><a href="#view-pricing" data-route="pricing">Pricing</a></li>
+            <li><a href="#view-pricing" data-route="pricing">FAQ</a></li>
+            <li><a href="#view-contact" data-route="contact">Tech notes</a></li>
+            <li><a href="mailto:hello@kairo.studio">hello@kairo.studio</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer__bottom">
+        <p style="margin:0">© <span id="year">2026</span> Kairo Studio. All rights reserved. Built as a demonstration project.</p>
+        <nav aria-label="Legal">
+          <a href="#">Privacy</a>
+          <a href="#">Terms</a>
+          <a href="#">Security</a>
+        </nav>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==================================================================
+       STICKY BOTTOM BAR — always-visible CTA + quick links
+       ================================================================== -->
+  <div class="sticky-bar" id="stickyBar">
+    <div class="container sticky-bar__inner">
+      <p class="sticky-bar__msg">
+        <i data-lucide="zap" aria-hidden="true"></i>
+        <span>Two project slots open for <strong>Q4</strong></span>
+      </p>
+
+      <ul class="sticky-bar__links" id="stickyLinks">
+        <li><a href="#view-services" data-route="services">Services</a></li>
+        <li><a href="#view-pricing" data-route="pricing">Pricing</a></li>
+        <li><a href="#view-showcase" data-route="showcase">Work</a></li>
+        <li><a href="#view-contact" data-route="contact">Contact</a></li>
+      </ul>
+
+      <div class="sticky-bar__cta">
+        <a class="btn btn--primary btn--sm" href="#view-contact" data-route="contact">
+          Book an intro call <i data-lucide="arrow-right" aria-hidden="true"></i>
+        </a>
+        <button class="sticky-bar__toggle" id="stickyToggle" aria-expanded="false" aria-controls="stickyLinks" aria-label="Toggle quick links">
+          <i data-lucide="chevron-up" aria-hidden="true"></i>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================================================================
+       FLOATING RAIL — sticky CTA + back to top
+       ================================================================== -->
+  <div class="rail">
+    <a class="rail__cta" href="#view-contact" data-route="contact" aria-label="Start a project with Kairo">
+      <i data-lucide="rocket" aria-hidden="true"></i> <span>Start a project</span>
+    </a>
+    <button class="rail__to-top" id="toTop" aria-label="Back to top">
+      <i data-lucide="arrow-up" aria-hidden="true"></i>
+    </button>
+  </div>
+
+  <!-- ==================================================================
+       LIGHTBOX — image gallery viewer
+       ================================================================== -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-labelledby="lightboxTitle" aria-hidden="true">
+    <button class="icon-btn lightbox__close" id="lightboxClose" aria-label="Close gallery">
+      <i data-lucide="x" aria-hidden="true"></i>
+    </button>
+    <div class="lightbox__frame">
+      <img class="lightbox__img" id="lightboxImg" src="" alt="" />
+      <div class="lightbox__bar">
+        <div class="lightbox__meta">
+          <strong id="lightboxTitle">Project</strong>
+          <span id="lightboxMeta">Description</span>
+        </div>
+        <div class="lightbox__nav">
+          <span class="lightbox__counter" id="lightboxCounter">1 / 1</span>
+          <button class="icon-btn" id="lightboxPrev" aria-label="Previous image"><i data-lucide="chevron-left" aria-hidden="true"></i></button>
+          <button class="icon-btn" id="lightboxNext" aria-label="Next image"><i data-lucide="chevron-right" aria-hidden="true"></i></button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    /* ==================================================================
+       KAIRO — application script
+       Modules: icons · router · nav · preloader · canvas · reveal ·
+                counters · pricing · faq · gallery/lightbox · forms ·
+                sticky bar · back-to-top · misc
+       ================================================================== */
+    (function () {
+      'use strict';
+
+      /* ---------------------------------------------------------------
+       * Helpers
+       * ------------------------------------------------------------- */
+      const $  = (sel, ctx = document) => ctx.querySelector(sel);
+      const $$ = (sel, ctx = document) => Array.from(ctx.querySelectorAll(sel));
+      const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      /* Lucide renders <i data-lucide="name"> elements into inline SVG.
+         The library is loaded with `defer`, so it is NOT guaranteed to be
+         present while this inline script runs. Strategy:
+           1. If lucide is already available -> render immediately.
+           2. Otherwise wait for window 'load' (deferred scripts have run by
+              then) and render then.
+           3. Only if lucide is still missing after load -> apply a neutral
+              fallback glyph, keeping the data-lucide attribute so a later
+              pass can still replace it. */
+      function renderIcons() {
+        if (window.lucide && typeof window.lucide.createIcons === 'function') {
+          // Avoid re-processing SVGs that were already rendered in a
+          // previous pass (lucide keeps the data-lucide attribute).
+          $$('svg[data-lucide]').forEach((s) => s.removeAttribute('data-lucide'));
+          window.lucide.createIcons();
+          return;
+        }
+
+        // --- Fallback: neutral glyph, keeps data-lucide for later passes ---
+        $$('[data-lucide]').forEach((el) => {
+          if (el.tagName.toLowerCase() === 'svg') return;
+          const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+          svg.setAttribute('viewBox', '0 0 24 24');
+          svg.setAttribute('fill', 'none');
+          svg.setAttribute('stroke', 'currentColor');
+          svg.setAttribute('stroke-width', '2');
+          svg.setAttribute('stroke-linecap', 'round');
+          svg.setAttribute('stroke-linejoin', 'round');
+          svg.setAttribute('aria-hidden', 'true');
+          svg.setAttribute('class', 'lucide lucide-fallback');
+          svg.innerHTML = '<circle cx="12" cy="12" r="9"/><path d="M8 12h8"/>';
+          el.replaceWith(svg);
+        });
+      }
+
+      if (window.lucide) renderIcons();
+      else window.addEventListener('load', renderIcons, { once: true });
+
+      /* ---------------------------------------------------------------
+       * 1. PRELOADER — animate progress, then fade out
+       * ------------------------------------------------------------- */
+      (function preloader() {
+        const el = $('#preloader');
+        const fill = $('#preloaderFill');
+        if (!el || !fill) return;
+
+        let progress = 0;
+        let finished = false;
+        const tick = setInterval(() => {
+          progress = Math.min(progress + Math.random() * 18 + 6, 92);
+          fill.style.width = progress + '%';
+        }, 180);
+
+        const finish = () => {
+          if (finished) return;          // guard against double invocation
+          finished = true;
+          clearInterval(tick);
+          fill.style.width = '100%';
+          setTimeout(() => {
+            el.classList.add('is-done');
+            // Remove from the a11y tree / tab order once hidden
+            setTimeout(() => { el.style.display = 'none'; }, 600);
+            document.body.classList.add('is-ready');
+          }, 220);
+        };
+
+        // Wait for the window load event, but never hang longer than 2.5s
+        if (document.readyState === 'complete') finish();
+        else {
+          window.addEventListener('load', finish, { once: true });
+          setTimeout(finish, 2500);
+        }
+      })();
+
+      /* ---------------------------------------------------------------
+       * 2. ROUTER — hash-based multi-page navigation
+       *    Routes: #/home · #/services · #/pricing · #/showcase · #/contact
+       * ------------------------------------------------------------- */
+
+      /* Close the mobile drawer. Declared as a hoisted function so the
+         router can call it before the header module below is evaluated. */
+      function closeMobileMenu() {
+        const menu = $('#mobileMenu');
+        const toggle = $('#navToggle');
+        if (!menu || !toggle) return;
+        menu.classList.remove('is-open');
+        menu.setAttribute('aria-hidden', 'true');
+        toggle.setAttribute('aria-expanded', 'false');
+        toggle.setAttribute('aria-label', 'Open menu');
+        document.body.classList.remove('is-locked');
+      }
+
+      /* Collapse the quick-link list in the sticky bottom bar (mobile). */
+      function closeStickyLinks() {
+        const links = $('#stickyLinks');
+        const toggle = $('#stickyToggle');
+        if (!links || !toggle) return;
+        links.classList.remove('is-open');
+        toggle.setAttribute('aria-expanded', 'false');
+      }
+
+      const ROUTES = {
+        home:     { el: '#view-home',     theme: 'dark',  title: 'Kairo — Independent Engineering Studio | Product, API & Web Engineering' },
+        services: { el: '#view-services', theme: 'dark',  title: 'Services — Kairo Engineering Studio' },
+        pricing:  { el: '#view-pricing',  theme: 'light', title: 'Pricing — Kairo Engineering Studio' },
+        showcase: { el: '#view-showcase', theme: 'dark',  title: 'Selected Work — Kairo Engineering Studio' },
+        contact:  { el: '#view-contact',  theme: 'light', title: 'Contact — Kairo Engineering Studio' }
+      };
+      const DEFAULT_ROUTE = 'home';
+
+      function parseHash() {
+        const raw = (window.location.hash || '').replace(/^#\/?/, '');
+        // Accept both "#/pricing" (router format) and "#view-pricing"
+        // (the plain anchor used by the no-JS fallback).
+        const [route, anchor] = raw.replace(/^view-/, '').split('/');
+        return {
+          route: ROUTES[route] ? route : DEFAULT_ROUTE,
+          anchor: anchor || null
+        };
+      }
+
+      function renderRoute() {
+        const { route, anchor } = parseHash();
+        const cfg = ROUTES[route];
+
+        // Toggle the active view
+        $$('.view').forEach((v) => {
+          const active = v.id === cfg.el.slice(1);
+          v.classList.toggle('is-active', active);
+          v.hidden = !active;
+        });
+
+        // Theme swap for light/dark pages
+        document.body.setAttribute('data-theme', cfg.theme);
+        document.documentElement.setAttribute('data-theme', cfg.theme);
+        document.title = cfg.title;
+
+        // Update meta description for SEO per page
+        const desc = $('meta[name="description"]');
+        if (desc) {
+          desc.setAttribute('content', cfg.theme === 'light'
+            ? 'Kairo — independent engineering studio. Transparent pricing, senior-only talent, and code you own. Start a project with a free intro call.'
+            : 'Kairo is a freelance engineering studio building fast, reliable web platforms, APIs and shipped MVPs. Senior-only talent, fixed scope, transparent delivery.');
+        }
+
+        // Mark the active nav item
+        $$('[data-route]').forEach((link) => {
+          if (link.classList.contains('nav__link')) {
+            const isActive = link.getAttribute('data-route') === route;
+            if (isActive) link.setAttribute('aria-current', 'page');
+            else link.removeAttribute('aria-current');
+          }
+          // The sticky bar's quick links get the same active treatment
+          if (link.closest('#stickyLinks')) {
+            const isActive = link.getAttribute('data-route') === route;
+            if (isActive) link.setAttribute('aria-current', 'page');
+            else link.removeAttribute('aria-current');
+          }
+        });
+
+        closeMobileMenu();
+        closeStickyLinks();
+
+        // Notify modules (e.g. the hero canvas) that the route changed
+        window.dispatchEvent(new CustomEvent('kairo:route', { detail: { route } }));
+
+        // Scroll behaviour: anchor inside the page, or top of page
+        if (anchor) {
+          const target = document.getElementById(anchor);
+          if (target) {
+            setTimeout(() => target.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'start' }), 60);
+            return;
+          }
+        }
+        window.scrollTo({ top: 0, behavior: reduceMotion ? 'auto' : 'auto' });
+      }
+
+      // Intercept internal route links for a smooth SPA-like transition
+      document.addEventListener('click', (e) => {
+        const link = e.target.closest('[data-route]');
+        if (!link) return;
+        const route = link.getAttribute('data-route');
+        if (!ROUTES[route]) return;
+        e.preventDefault();
+        const hash = '#/' + route;
+        if (window.location.hash === hash) renderRoute();
+        else window.location.hash = hash;
+      });
+
+      window.addEventListener('hashchange', renderRoute);
+      renderRoute();
+
+      /* ---------------------------------------------------------------
+       * 3. HEADER + MOBILE MENU
+       * ------------------------------------------------------------- */
+      const header = $('#siteHeader');
+      const navToggle = $('#navToggle');
+      const mobileMenu = $('#mobileMenu');
+
+      if (navToggle && mobileMenu) {
+        navToggle.addEventListener('click', () => {
+          const open = mobileMenu.classList.toggle('is-open');
+          mobileMenu.setAttribute('aria-hidden', String(!open));
+          navToggle.setAttribute('aria-expanded', String(open));
+          navToggle.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+          document.body.classList.toggle('is-locked', open);
+          if (open) {
+            const first = mobileMenu.querySelector('a');
+            if (first) first.focus({ preventScroll: true });
+          }
+        });
+
+        // Close on Escape, on resize to desktop, and when a link is clicked
+        document.addEventListener('keydown', (e) => {
+          if (e.key === 'Escape' && mobileMenu.classList.contains('is-open')) {
+            closeMobileMenu();
+            navToggle.focus();
+          }
+        });
+        window.addEventListener('resize', () => {
+          if (window.innerWidth > 900) closeMobileMenu();
+        });
+      }
+
+      /* ---------------------------------------------------------------
+       * 4. HERO PARTICLE CANVAS — interactive, depth-aware particle field
+       * ------------------------------------------------------------- */
+      (function particleHero() {
+        const canvas = $('#heroCanvas');
+        if (!canvas || reduceMotion) return;
+        const ctx = canvas.getContext('2d');
+        let W = 0, H = 0, dpr = 1, particles = [], raf = null;
+        const mouse = { x: -9999, y: -9999, active: false };
+
+        function resize() {
+          const rect = canvas.getBoundingClientRect();
+          dpr = Math.min(window.devicePixelRatio || 1, 2);
+          W = rect.width; H = rect.height;
+          canvas.width = W * dpr; canvas.height = H * dpr;
+          ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+          seed();
+        }
+
+        function seed() {
+          // Density scales with area but stays capped for low-end devices
+          const count = Math.min(110, Math.max(34, Math.round((W * H) / 15000)));
+          particles = Array.from({ length: count }, () => ({
+            x: Math.random() * W,
+            y: Math.random() * H,
+            vx: (Math.random() - 0.5) * 0.38,
+            vy: (Math.random() - 0.5) * 0.38,
+            r: Math.random() * 1.9 + 0.7,
+            // depth factor drives size, speed and opacity for a parallax feel
+            z: Math.random() * 0.85 + 0.15
+          }));
+        }
+
+        function draw() {
+          ctx.clearRect(0, 0, W, H);
+
+          for (let i = 0; i < particles.length; i++) {
+            const p = particles[i];
+            p.x += p.vx * p.z;
+            p.y += p.vy * p.z;
+
+            // Wrap around the viewport edges
+            if (p.x < -20) p.x = W + 20;
+            if (p.x > W + 20) p.x = -20;
+            if (p.y < -20) p.y = H + 20;
+            if (p.y > H + 20) p.y = -20;
+
+            // Mouse interaction: gentle push away, scaled by depth
+            if (mouse.active) {
+              const dx = p.x - mouse.x, dy = p.y - mouse.y;
+              const dist = Math.hypot(dx, dy);
+              const influence = 130 * p.z;
+              if (dist < influence && dist > 0.01) {
+                const force = (1 - dist / influence) * 0.9;
+                p.x += (dx / dist) * force;
+                p.y += (dy / dist) * force;
+              }
+            }
+
+            // Particle body
+            ctx.beginPath();
+            ctx.arc(p.x, p.y, p.r * p.z, 0, Math.PI * 2);
+            ctx.fillStyle = `rgba(56, 189, 248, ${0.16 + p.z * 0.42})`;
+            ctx.fill();
+
+            // Connect nearby particles with faint lines
+            for (let j = i + 1; j < particles.length; j++) {
+              const q = particles[j];
+              const dx = p.x - q.x, dy = p.y - q.y;
+              const d2 = dx * dx + dy * dy;
+              const max = 128;
+              if (d2 < max * max) {
+                const alpha = (1 - Math.sqrt(d2) / max) * 0.22 * (p.z + q.z) * 0.9;
+                ctx.beginPath();
+                ctx.moveTo(p.x, p.y);
+                ctx.lineTo(q.x, q.y);
+                ctx.strokeStyle = `rgba(0, 168, 225, ${alpha})`;
+                ctx.lineWidth = 0.7;
+                ctx.stroke();
+              }
+            }
+          }
+          raf = requestAnimationFrame(draw);
+        }
+
+        // Track the pointer over the hero
+        canvas.parentElement.addEventListener('mousemove', (e) => {
+          const rect = canvas.getBoundingClientRect();
+          mouse.x = e.clientX - rect.left;
+          mouse.y = e.clientY - rect.top;
+          mouse.active = true;
+        });
+        canvas.parentElement.addEventListener('mouseleave', () => { mouse.active = false; });
+
+        // Pause the loop when the tab is hidden to save battery
+        document.addEventListener('visibilitychange', () => {
+          if (document.hidden) { if (raf) cancelAnimationFrame(raf); raf = null; }
+          else if (!raf) raf = requestAnimationFrame(draw);
+        });
+
+        let resizeTimer;
+        window.addEventListener('resize', () => {
+          clearTimeout(resizeTimer);
+          resizeTimer = setTimeout(resize, 160);
+        });
+
+        // The hero lives inside a view that is hidden when another route is
+        // active, so its canvas can report a zero size. Re-measure whenever
+        // the home view becomes visible again.
+        window.addEventListener('kairo:route', (e) => {
+          if (e.detail && e.detail.route === 'home') {
+            requestAnimationFrame(resize);
+          }
+        });
+
+        resize();
+        raf = requestAnimationFrame(draw);
+      })();
+
+      /* ---------------------------------------------------------------
+       * 5. HERO 3D TILT — pointer-driven perspective on the mock panel
+       * ------------------------------------------------------------- */
+      (function heroTilt() {
+        const visual = $('#heroVisual');
+        const panel = visual && visual.querySelector('.hero-panel');
+        if (!visual || !panel || reduceMotion) return;
+
+        visual.addEventListener('mousemove', (e) => {
+          const r = visual.getBoundingClientRect();
+          const px = (e.clientX - r.left) / r.width - 0.5;
+          const py = (e.clientY - r.top) / r.height - 0.5;
+          panel.style.setProperty('--ry', (px * 9).toFixed(2) + 'deg');
+          panel.style.setProperty('--rx', (-py * 7).toFixed(2) + 'deg');
+        });
+        visual.addEventListener('mouseleave', () => {
+          panel.style.setProperty('--ry', '0deg');
+          panel.style.setProperty('--rx', '0deg');
+        });
+      })();
+
+      /* ---------------------------------------------------------------
+       * 6. SCROLL REVEAL — IntersectionObserver fade-ins
+       * ------------------------------------------------------------- */
+      (function revealOnScroll() {
+        const items = $$('[data-reveal]');
+        if (!items.length) return;
+
+        if (!('IntersectionObserver' in window) || reduceMotion) {
+          items.forEach((el) => el.classList.add('is-visible'));
+          return;
+        }
+
+        const io = new IntersectionObserver((entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('is-visible');
+              io.unobserve(entry.target);       // reveal once, then stop watching
+            }
+          });
+        }, { threshold: 0.14, rootMargin: '0px 0px -60px 0px' });
+
+        items.forEach((el) => io.observe(el));
+      })();
+
+      /* ---------------------------------------------------------------
+       * 7. STATS COUNTER — animate numbers when they scroll into view
+       * ------------------------------------------------------------- */
+      (function counters() {
+        const nodes = $$('[data-count]');
+        if (!nodes.length) return;
+
+        const run = (el) => {
+          const target = parseFloat(el.getAttribute('data-count')) || 0;
+          if (reduceMotion) { el.textContent = target.toLocaleString(); return; }
+
+          const duration = 1600;
+          const start = performance.now();
+          const tick = (now) => {
+            const p = Math.min((now - start) / duration, 1);
+            // easeOutExpo for a snappy, professional finish
+            const eased = p === 1 ? 1 : 1 - Math.pow(2, -10 * p);
+            el.textContent = Math.round(target * eased).toLocaleString();
+            if (p < 1) requestAnimationFrame(tick);
+          };
+          requestAnimationFrame(tick);
+        };
+
+        if (!('IntersectionObserver' in window)) { nodes.forEach(run); return; }
+        const io = new IntersectionObserver((entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) { run(entry.target); io.unobserve(entry.target); }
+          });
+        }, { threshold: 0.5 });
+        nodes.forEach((n) => io.observe(n));
+      })();
+
+      /* ---------------------------------------------------------------
+       * 8. STICKY HEADER STATE + BACK TO TOP
+       * ------------------------------------------------------------- */
+      (function scrollChrome() {
+        const toTop = $('#toTop');
+        const onScroll = () => {
+          const y = window.scrollY;
+          if (header) header.classList.toggle('is-stuck', y > 24);
+          if (toTop) toTop.classList.toggle('is-visible', y > 480);
+        };
+        window.addEventListener('scroll', onScroll, { passive: true });
+        onScroll();
+
+        if (toTop) {
+          toTop.addEventListener('click', () => {
+            window.scrollTo({ top: 0, behavior: reduceMotion ? 'auto' : 'smooth' });
+            // Return focus to the top of the document for keyboard users
+            const skip = document.querySelector('.skip-link');
+            if (skip) skip.focus({ preventScroll: true });
+          });
+        }
+      })();
+
+      /* ---------------------------------------------------------------
+       * 9. PRICING TOGGLE — switch between project and retainer figures
+       * ------------------------------------------------------------- */
+      (function pricingToggle() {
+        const btnProject = $('#toggleProject');
+        const btnRetainer = $('#toggleRetainer');
+        if (!btnProject || !btnRetainer) return;
+
+        const amounts = $$('[data-price-project]');
+        const setMode = (mode) => {
+          const isProject = mode === 'project';
+          btnProject.setAttribute('aria-pressed', String(isProject));
+          btnRetainer.setAttribute('aria-pressed', String(!isProject));
+          amounts.forEach((el) => {
+            const next = isProject ? el.dataset.priceProject : el.dataset.priceRetainer;
+            // Small fade to make the number change feel intentional
+            el.style.transition = 'opacity .2s ease';
+            el.style.opacity = '0';
+            setTimeout(() => { el.textContent = next; el.style.opacity = '1'; }, 180);
+          });
+          $$('[data-period-project]').forEach((el) => {
+            el.textContent = isProject ? el.dataset.periodProject : el.dataset.periodRetainer;
+          });
+          $$('[data-note-project]').forEach((el) => {
+            el.textContent = isProject ? el.dataset.noteProject : el.dataset.noteRetainer;
+          });
+        };
+
+        btnProject.addEventListener('click', () => setMode('project'));
+        btnRetainer.addEventListener('click', () => setMode('retainer'));
+      })();
+
+      /* ---------------------------------------------------------------
+       * 10. FAQ ACCORDION — accessible, animated panels
+       * ------------------------------------------------------------- */
+      (function faqAccordion() {
+        const buttons = $$('.faq__q');
+        buttons.forEach((btn) => {
+          const panel = document.getElementById(btn.getAttribute('aria-controls'));
+          if (!panel) return;
+
+          btn.addEventListener('click', () => {
+            const isOpen = btn.getAttribute('aria-expanded') === 'true';
+            const item = btn.closest('.faq__item');
+
+            // Close the panel that was open
+            if (isOpen) {
+              panel.style.maxHeight = panel.scrollHeight + 'px';
+              requestAnimationFrame(() => {
+                btn.setAttribute('aria-expanded', 'false');
+                item.classList.remove('is-open');
+                panel.style.maxHeight = '0px';
+              });
+            } else {
+              btn.setAttribute('aria-expanded', 'true');
+              item.classList.add('is-open');
+              panel.style.maxHeight = panel.scrollHeight + 'px';
+              // Keep the height accurate if the window resizes mid-open
+              const onResize = () => {
+                if (btn.getAttribute('aria-expanded') === 'true') {
+                  panel.style.maxHeight = panel.scrollHeight + 'px';
+                }
+              };
+              window.addEventListener('resize', onResize, { passive: true });
+              setTimeout(() => window.removeEventListener('resize', onResize), 800);
+            }
+          });
+        });
+      })();
+
+      /* ---------------------------------------------------------------
+       * 11. GALLERY FILTER + LIGHTBOX
+       * ------------------------------------------------------------- */
+      (function gallery() {
+        const items = $$('.gallery__item');
+        const filters = $$('.filter-btn');
+
+        // --- Category filtering ---
+        filters.forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const cat = btn.getAttribute('data-filter');
+            filters.forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
+            items.forEach((item) => {
+              const show = cat === 'all' || item.getAttribute('data-category') === cat;
+              item.classList.toggle('is-hidden', !show);
+            });
+          });
+        });
+
+        // --- Lightbox ---
+        const lb = $('#lightbox');
+        const lbImg = $('#lightboxImg');
+        const lbTitle = $('#lightboxTitle');
+        const lbMeta = $('#lightboxMeta');
+        const lbCounter = $('#lightboxCounter');
+        const lbClose = $('#lightboxClose');
+        const lbPrev = $('#lightboxPrev');
+        const lbNext = $('#lightboxNext');
+        if (!lb) return;
+
+        let visible = [];      // currently filtered items
+        let index = 0;
+        let lastFocused = null;
+
+        const refreshVisible = () => {
+          visible = items.filter((el) => !el.classList.contains('is-hidden'));
+        };
+
+        const show = (i) => {
+          if (!visible.length) return;
+          index = (i + visible.length) % visible.length;   // wrap around
+          const el = visible[index];
+          lbImg.src = el.getAttribute('data-img');
+          lbImg.alt = el.getAttribute('data-title') || 'Project image';
+          lbTitle.textContent = el.getAttribute('data-title') || '';
+          lbMeta.textContent = el.getAttribute('data-meta') || '';
+          lbCounter.textContent = (index + 1) + ' / ' + visible.length;
+        };
+
+        const open = (el) => {
+          lastFocused = el;
+          refreshVisible();
+          const i = visible.indexOf(el);
+          show(i < 0 ? 0 : i);
+          lb.classList.add('is-open');
+          lb.setAttribute('aria-hidden', 'false');
+          document.body.classList.add('is-locked');
+          lbClose.focus();
+        };
+
+        const close = () => {
+          lb.classList.remove('is-open');
+          lb.setAttribute('aria-hidden', 'true');
+          document.body.classList.remove('is-locked');
+          if (lastFocused) lastFocused.focus();
+        };
+
+        items.forEach((item) => {
+          item.addEventListener('click', () => open(item));
+          // Keyboard activation for non-button elements (safety net)
+          item.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(item); }
+          });
+        });
+
+        lbClose.addEventListener('click', close);
+        lbPrev.addEventListener('click', () => show(index - 1));
+        lbNext.addEventListener('click', () => show(index + 1));
+        lb.addEventListener('click', (e) => { if (e.target === lb) close(); });
+
+        document.addEventListener('keydown', (e) => {
+          if (!lb.classList.contains('is-open')) return;
+          if (e.key === 'Escape') close();
+          if (e.key === 'ArrowLeft') show(index - 1);
+          if (e.key === 'ArrowRight') show(index + 1);
+          // Keep focus inside the dialog while it is open
+          if (e.key === 'Tab') {
+            const focusables = $$('button, [href]', lb).filter((el) => el.offsetParent !== null);
+            if (!focusables.length) return;
+            const first = focusables[0], last = focusables[focusables.length - 1];
+            if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+            else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+          }
+        });
+      })();
+
+      /* ---------------------------------------------------------------
+       * 12. FORMS — contact enquiry + newsletter, with validation
+       * ------------------------------------------------------------- */
+      (function forms() {
+        const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[a-z]{2,}$/i;
+
+        const setInvalid = (input, invalid) => {
+          const field = input.closest('.field');
+          if (!field) return;
+          field.classList.toggle('is-invalid', invalid);
+          input.setAttribute('aria-invalid', String(invalid));
+        };
+
+        const showStatus = (el, type, message) => {
+          if (!el) return;
+          el.className = 'form-status form-status--' + type + ' is-visible';
+          el.innerHTML =
+            '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
+            (type === 'ok' ? '<path d="m20 6-11 11-5-5"/>' : '<circle cx="12" cy="12" r="10"/><path d="M12 8v4M12 16h.01"/>') +
+            '</svg><span>' + message + '</span>';
+        };
+
+        /* ---------- Contact form ---------- */
+        const form = $('#contactForm');
+        if (form) {
+          const status = $('#contactStatus');
+          const inputs = {
+            name: $('#cName'), email: $('#cEmail'), budget: $('#cBudget'),
+            message: $('#cMessage'), consent: $('#cConsent')
+          };
+
+          const validators = {
+            name: (v) => v.trim().length >= 2,
+            email: (v) => EMAIL_RE.test(v.trim()),
+            budget: (v) => v !== '',
+            message: (v) => v.trim().length >= 20,
+            consent: (_, el) => el.checked
+          };
+
+          // Validate on blur; clear the error as soon as the field is fixed
+          Object.keys(inputs).forEach((key) => {
+            const input = inputs[key];
+            if (!input) return;
+            input.addEventListener('blur', () => {
+              setInvalid(input, !validators[key](input.value, input));
+            });
+            input.addEventListener('input', () => {
+              if (input.closest('.field').classList.contains('is-invalid')) {
+                setInvalid(input, !validators[key](input.value, input));
+              }
+            });
+            if (input.type === 'checkbox') {
+              input.addEventListener('change', () => setInvalid(input, !validators[key](input.value, input)));
+            }
+          });
+
+          form.addEventListener('submit', (e) => {
+            e.preventDefault();
+            let firstInvalid = null;
+            let invalidCount = 0;
+
+            Object.keys(inputs).forEach((key) => {
+              const input = inputs[key];
+              if (!input) return;
+              const valid = validators[key](input.value, input);
+              setInvalid(input, !valid);
+              if (!valid) {
+                invalidCount++;
+                if (!firstInvalid) firstInvalid = input;
+              }
+            });
+
+            if (invalidCount > 0) {
+              showStatus(status, 'err',
+                'Please fix ' + invalidCount + ' field' + (invalidCount > 1 ? 's' : '') + ' above, then send again.');
+              if (firstInvalid) firstInvalid.focus();
+              return;
+            }
+
+            // Simulated async submit (no backend in a static demo)
+            const submitBtn = form.querySelector('button[type="submit"]');
+            const original = submitBtn.innerHTML;
+            submitBtn.disabled = true;
+            submitBtn.innerHTML = 'Sending…';
+
+            setTimeout(() => {
+              submitBtn.disabled = false;
+              submitBtn.innerHTML = original;
+              form.reset();
+              Object.keys(inputs).forEach((k) => setInvalid(inputs[k], false));
+              showStatus(status, 'ok',
+                'Thanks — your enquiry is in. A senior engineer will reply within one working day.');
+            }, 900);
+          });
+        }
+
+        /* ---------- Newsletter form ---------- */
+        const nForm = $('#newsletterForm');
+        if (nForm) {
+          const nStatus = $('#newsletterStatus');
+          const nEmail = $('#nEmail');
+          nForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const valid = EMAIL_RE.test(nEmail.value.trim());
+            setInvalid(nEmail, !valid);
+            if (!valid) {
+              showStatus(nStatus, 'err', 'That email address does not look right.');
+              nEmail.focus();
+              return;
+            }
+            showStatus(nStatus, 'ok', 'You are on the list. First issue lands next month.');
+            nForm.reset();
+          });
+          nEmail.addEventListener('input', () => {
+            if (nEmail.closest('.field').classList.contains('is-invalid')) {
+              setInvalid(nEmail, !EMAIL_RE.test(nEmail.value.trim()));
+            }
+          });
+        }
+      })();
+
+      /* ---------------------------------------------------------------
+       * 13. STICKY BAR QUICK LINKS (mobile expand/collapse)
+       * ------------------------------------------------------------- */
+      (function stickyBar() {
+        const toggle = $('#stickyToggle');
+        const links = $('#stickyLinks');
+        if (!toggle || !links) return;
+
+        toggle.addEventListener('click', () => {
+          const open = links.classList.toggle('is-open');
+          toggle.setAttribute('aria-expanded', String(open));
+        });
+      })();
+
+      /* ---------------------------------------------------------------
+       * 14. MISC — year stamp, smooth anchor fallback
+       * ------------------------------------------------------------- */
+      (function misc() {
+        const year = $('#year');
+        if (year) year.textContent = new Date().getFullYear();
+
+        // Native smooth scrolling for any in-page hash link that is not a route
+        document.addEventListener('click', (e) => {
+          const link = e.target.closest('a[href^="#"]:not([data-route])');
+          if (!link) return;
+          const id = link.getAttribute('href').slice(1);
+          // Placeholder links (href="#") should not jump the page
+          if (!id) { e.preventDefault(); return; }
+          const target = document.getElementById(id);
+          if (!target) return;
+          e.preventDefault();
+          target.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'start' });
+        });
+      })();
+    })();
+  </script>
+</body>
+</html>
